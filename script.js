@@ -1,39 +1,38 @@
 // ==========================================================================
-// BASTIASCID.CL — MAXIMALIST INTERACTIONS & ANIMATIONS
+// BASTIASCID.CL — SPATIAL UI INTERACTIONS & ANIMATIONS
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Menú Móvil Overlay
-    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    // 1. Menú Móvil Overlay Espacial
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileCloseBtn = document.getElementById('mobileCloseBtn');
     const mobileOverlay = document.getElementById('mobileOverlay');
-    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    const mobileLinkItems = document.querySelectorAll('.mobile-link-item');
 
-    if (menuToggleBtn && mobileOverlay && mobileCloseBtn) {
-        menuToggleBtn.addEventListener('click', () => {
+    if (mobileMenuBtn && mobileOverlay && mobileCloseBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
             mobileOverlay.classList.add('active');
             mobileOverlay.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
         });
 
-        const closeMobileMenu = () => {
+        const closeMobileNav = () => {
             mobileOverlay.classList.remove('active');
             mobileOverlay.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
         };
 
-        mobileCloseBtn.addEventListener('click', closeMobileMenu);
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', closeMobileMenu);
+        mobileCloseBtn.addEventListener('click', closeMobileNav);
+        mobileLinkItems.forEach(link => {
+            link.addEventListener('click', closeMobileNav);
         });
     }
 
-    // 2. Navbar Scrolled State
+    // 2. Barra de Navegación Flotante (Scroll State)
     const navbar = document.getElementById('navbar');
     if (navbar) {
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 60) {
+            if (window.scrollY > 50) {
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
@@ -41,40 +40,59 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Scroll Reveal Animations (Intersection Observer)
+    // 3. Scroll Reveal Espacial (Intersection Observer)
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const revealItems = document.querySelectorAll('.reveal-item');
+    const revealElements = document.querySelectorAll('.spatial-reveal');
 
     if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        const observerOptions = {
+        const observerConfig = {
             root: null,
             threshold: 0.1,
             rootMargin: '0px 0px -40px 0px'
         };
 
-        const revealObserver = new IntersectionObserver((entries, observer) => {
+        const spatialObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
                     observer.unobserve(entry.target);
                 }
             });
-        }, observerOptions);
+        }, observerConfig);
 
-        revealItems.forEach(item => {
-            revealObserver.observe(item);
-        });
+        revealElements.forEach(el => spatialObserver.observe(el));
     } else {
-        // Accesibilidad: Si el usuario prefiere movimiento reducido
-        revealItems.forEach(item => {
-            item.classList.add('active');
-            item.style.opacity = '1';
-            item.style.transform = 'none';
+        revealElements.forEach(el => {
+            el.classList.add('active');
+            el.style.opacity = '1';
+            el.style.transform = 'none';
         });
     }
+
+    // 4. Resaltado de Sección Activa en el Menú
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.spatial-nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let currentSection = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 150;
+            const sectionHeight = section.offsetHeight;
+            if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                currentSection = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentSection}`) {
+                link.classList.add('active');
+            }
+        });
+    });
 });
 
-// 4. Manejador del Formulario de Contacto Directo hacia WhatsApp
+// 5. Manejador del Formulario Espacial hacia WhatsApp
 function handleFormSubmit(event) {
     event.preventDefault();
     const name = document.getElementById('formName').value.trim();
