@@ -1,17 +1,23 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cristian Bastías Cid — Estudio de Soluciones Digitales & Arquitectura TI</title>
-    <meta name="description" content="Estudio de desarrollo de software, plataformas SaaS, infraestructura de servidores y docencia tecnológica en Chile. Soluciones creativas y de alto rendimiento.">
+    <title>Cristian Bastías Cid — Ingeniero de Software & Arquitecto de Infraestructura TI</title>
+    <meta name="description" content="Especialista en ingeniería de software, plataformas SaaS de alta demanda, servidores de misión crítica y docencia técnica en Chile.">
     
-    <!-- Google Fonts -->
+    <!-- Open Graph -->
+    <meta property="og:title" content="Cristian Bastías Cid — Ingeniero de Software & Arquitecto TI">
+    <meta property="og:description" content="Soluciones tecnológicas robustas, plataformas SaaS y arquitectura de servidores de alta disponibilidad.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bastiascid.cl">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Lucide Icons & Tailwind -->
+    <!-- Icons & Tailwind -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -20,21 +26,24 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: {
-                            blue: '#0693e3',
-                            cyan: '#00d2ff',
-                            hover: '#057cc2',
-                            dark: '#080c14',
-                            card: '#0f172a',
-                            surface: '#1e293b',
-                            accent: '#6366f1'
+                        dark: {
+                            base: '#080c14',
+                            surface: '#0f172a',
+                            elevated: '#141e33',
+                            border: '#1e293b',
+                            hover: '#334155'
+                        },
+                        accent: {
+                            blue: '#0284c7',
+                            cyan: '#06b6d4',
+                            indigo: '#6366f1',
+                            emerald: '#10b981'
                         }
                     },
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['"Syne"', '"Oswald"', 'sans-serif'],
-                        mono: ['"Fira Code"', 'monospace'],
-                        title: ['"Oswald"', 'sans-serif']
+                        heading: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"Fira Code"', 'monospace']
                     }
                 }
             }
@@ -42,47 +51,30 @@
     </script>
 
     <style>
-        html { scroll-behavior: smooth; }
         body {
+            background-color: #080c14;
+            color: #f8fafc;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #070a12;
-            color: #f1f5f9;
             overflow-x: hidden;
         }
-        .hero-headline {
-            font-family: 'Syne', 'Oswald', sans-serif;
-            letter-spacing: -0.03em;
+        .glow-radial {
+            background: radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.18) 0%, rgba(99, 102, 241, 0.08) 40%, transparent 70%);
         }
-        .gradient-text {
-            background: linear-gradient(135deg, #ffffff 30%, #00d2ff 70%, #0693e3 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .bento-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .gradient-accent {
-            background: linear-gradient(135deg, #0693e3 0%, #6366f1 100%);
+        .bento-card:hover {
+            border-color: rgba(6, 182, 212, 0.35);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(2, 132, 199, 0.2);
         }
-        .card-studio {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        .live-dot {
+            position: relative;
         }
-        .card-studio:hover {
-            transform: translateY(-6px);
-            border-color: rgba(6, 147, 227, 0.45);
-            box-shadow: 0 25px 50px -15px rgba(6, 147, 227, 0.25);
-        }
-        .diagram-node {
-            background: rgba(30, 41, 59, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            transition: all 0.3s ease;
-        }
-        .diagram-node:hover {
-            border-color: #0693e3;
-            transform: scale(1.03);
-            box-shadow: 0 10px 25px -5px rgba(6, 147, 227, 0.3);
-        }
-        .badge-pulse::before {
+        .live-dot::before {
             content: '';
             position: absolute;
             width: 8px;
@@ -90,60 +82,54 @@
             background-color: #10b981;
             border-radius: 50%;
             top: 50%;
-            left: 12px;
+            left: 14px;
             transform: translateY(-50%);
-            box-shadow: 0 0 12px #10b981;
-            animation: pulse-dot 2s infinite;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse-ring 2.2s infinite;
         }
-        @keyframes pulse-dot {
-            0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
-            50% { opacity: 0.4; transform: translateY(-50%) scale(1.4); }
+        @keyframes pulse-ring {
+            0% { transform: translateY(-50%) scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: translateY(-50%) scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { transform: translateY(-50%) scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
-        .nav-blur {
-            background: rgba(7, 10, 18, 0.85);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-        }
-        .connector-line {
-            stroke-dasharray: 6;
-            animation: dash 20s linear infinite;
-        }
-        @keyframes dash {
-            to { stroke-dashoffset: -1000; }
-        }
-        .browser-mockup {
-            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+        .code-window {
+            background: #030712;
+            border: 1px solid #1f2937;
+            box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8);
         }
     </style>
 </head>
-<body class="selection:bg-brand-blue selection:text-white">
+<body class="selection:bg-cyan-500 selection:text-white antialiased">
 
-    <!-- Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 nav-blur transition-all duration-300">
+    <!-- Top Glow Layer -->
+    <div class="fixed top-0 left-0 right-0 h-[650px] glow-radial pointer-events-none z-0"></div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-dark-base/85 backdrop-blur-xl border-b border-dark-border/80 transition-all">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl gradient-accent flex items-center justify-center font-bold text-white shadow-lg shadow-brand-blue/30">
+            <a href="#" class="flex items-center gap-3.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-accent-blue to-accent-indigo flex items-center justify-center font-bold text-white shadow-lg shadow-accent-blue/20 group-hover:scale-105 transition-transform">
                     CB
                 </div>
                 <div>
-                    <span class="font-display text-xl font-bold tracking-tight text-white group-hover:text-brand-cyan transition-colors">Cristian Bastías</span>
-                    <span class="text-xs block text-slate-400 font-medium tracking-wider uppercase">Studio & Tech Lead</span>
+                    <span class="font-heading font-bold text-lg text-white group-hover:text-accent-cyan transition-colors">Cristian Bastías</span>
+                    <span class="text-xs block text-slate-400 font-medium">Software & Systems Architect</span>
                 </div>
             </a>
 
-            <!-- Desktop Nav -->
+            <!-- Navigation Links -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
-                <a href="#arquitectura" class="hover:text-brand-cyan transition-colors flex items-center gap-1.5"><i data-lucide="network" class="w-4 h-4 text-brand-blue"></i> Arquitectura</a>
-                <a href="#servicios" class="hover:text-brand-cyan transition-colors">Servicios</a>
-                <a href="#proyectos" class="hover:text-brand-cyan transition-colors">Proyectos</a>
-                <a href="#ecosistema" class="hover:text-brand-cyan transition-colors flex items-center gap-1.5"><i data-lucide="cpu" class="w-4 h-4 text-emerald-400"></i> HomeLab & IA</a>
-                <a href="#sobre-mi" class="hover:text-brand-cyan transition-colors">Sobre mí</a>
+                <a href="#soluciones" class="hover:text-accent-cyan transition-colors">Soluciones</a>
+                <a href="#proyectos" class="hover:text-accent-cyan transition-colors">Casos de Estudio</a>
+                <a href="#arquitectura" class="hover:text-accent-cyan transition-colors">Infraestructura</a>
+                <a href="#trayectoria" class="hover:text-accent-cyan transition-colors">Trayectoria</a>
             </nav>
 
+            <!-- CTA Actions -->
             <div class="flex items-center gap-4">
-                <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-full gradient-accent text-white font-semibold text-sm hover:shadow-lg hover:shadow-brand-blue/35 transition-all hover:scale-105">
-                    <span>Hablemos</span>
-                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-dark-base font-bold text-sm hover:bg-slate-200 transition-all hover:scale-105 shadow-md">
+                    <span>Iniciar Conversación</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </a>
                 <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white p-2">
                     <i data-lucide="menu" class="w-6 h-6"></i>
@@ -151,539 +137,374 @@
             </div>
         </div>
 
-        <!-- Mobile Nav Menu -->
-        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-6 border-t border-slate-800 bg-slate-950/95 space-y-4">
-            <a href="#arquitectura" class="block text-slate-300 hover:text-brand-cyan font-medium py-2">Arquitectura TI</a>
-            <a href="#servicios" class="block text-slate-300 hover:text-brand-cyan font-medium py-2">Servicios</a>
-            <a href="#proyectos" class="block text-slate-300 hover:text-brand-cyan font-medium py-2">Proyectos</a>
-            <a href="#ecosistema" class="block text-slate-300 hover:text-brand-cyan font-medium py-2">HomeLab & IA</a>
-            <a href="#sobre-mi" class="block text-slate-300 hover:text-brand-cyan font-medium py-2">Sobre mí</a>
-            <a href="#contacto" class="block text-brand-cyan font-semibold py-2">Contacto directo</a>
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 py-5 bg-dark-surface border-t border-dark-border space-y-3">
+            <a href="#soluciones" class="block text-slate-300 hover:text-accent-cyan py-1.5 font-medium">Soluciones</a>
+            <a href="#proyectos" class="block text-slate-300 hover:text-accent-cyan py-1.5 font-medium">Casos de Estudio</a>
+            <a href="#arquitectura" class="block text-slate-300 hover:text-accent-cyan py-1.5 font-medium">Infraestructura</a>
+            <a href="#trayectoria" class="block text-slate-300 hover:text-accent-cyan py-1.5 font-medium">Trayectoria</a>
+            <a href="#contacto" class="block text-accent-cyan font-bold pt-2">Contacto directo</a>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative pt-36 pb-20 md:pt-48 md:pb-32 overflow-hidden">
-        <!-- Glows dinámicos de fondo estilo inventivo -->
-        <div class="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-brand-blue/20 rounded-full blur-[160px] pointer-events-none"></div>
-        <div class="absolute top-1/3 right-10 w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <!-- Hero Section con Jerarquía UX Mejorada -->
+    <section class="relative pt-36 pb-20 md:pt-48 md:pb-28 z-10">
+        <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
-                <!-- Columna Izquierda: Texto Principal -->
+                <!-- Hero Left: Value Proposition -->
                 <div class="lg:col-span-7">
                     <!-- Status Badge -->
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-slate-700/60 text-xs font-semibold text-emerald-400 mb-8 pl-8 relative badge-pulse shadow-sm">
-                        Disponible para desarrollo, consultoría y proyectos 2026
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-surface/90 border border-dark-border text-xs font-semibold text-emerald-400 mb-8 pl-9 relative live-dot">
+                        Disponible para plataformas SaaS, arquitectura y consultoría técnica
                     </div>
 
-                    <!-- Main Title -->
-                    <h1 class="hero-headline text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.08] mb-8">
-                        Diseñamos y construimos <span class="gradient-text">arquitecturas digitales</span> vivas e inteligentes.
+                    <!-- Headline Principal -->
+                    <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-6">
+                        Construyo software de alto impacto y servidores que <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-indigo">nunca se caen</span>.
                     </h1>
 
-                    <!-- Subtitle -->
-                    <p class="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal mb-10 max-w-2xl">
-                        Ingeniero en Informática & Docente. Creamos soluciones Full Stack, plataformas SaaS de misión crítica, servidores de alta disponibilidad y automatizaciones avanzadas con inteligencia artificial.
+                    <!-- Lead Paragraph -->
+                    <p class="text-lg text-slate-300 leading-relaxed font-normal mb-8 max-w-2xl">
+                        Ingeniero en Ejecución Informática y Docente de Programación. Diseño arquitecturas de software limpias, plataformas multi-tenant de alto rendimiento y ecosistemas de infraestructura privada con seguridad de grado empresarial.
                     </p>
 
-                    <!-- Action CTAs -->
-                    <div class="flex flex-wrap items-center gap-4">
-                        <a href="#proyectos" class="px-8 py-4 rounded-xl gradient-accent text-white font-bold text-base shadow-xl shadow-brand-blue/30 hover:shadow-brand-blue/50 hover:scale-[1.02] transition-all flex items-center gap-2">
-                            <span>Explorar Proyectos</span>
-                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    <!-- CTAs de Conversión Primaria y Secundaria -->
+                    <div class="flex flex-wrap items-center gap-4 mb-12">
+                        <a href="#proyectos" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-accent-blue to-accent-indigo text-white font-bold text-sm shadow-xl shadow-accent-blue/25 hover:shadow-accent-blue/40 hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <span>Ver Casos de Estudio</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
-                        <a href="#arquitectura" class="px-8 py-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-base transition-all hover:scale-[1.02] flex items-center gap-2">
-                            <i data-lucide="network" class="w-5 h-5 text-brand-cyan"></i>
-                            <span>Ver Esquema de Red</span>
+                        <a href="#arquitectura" class="px-7 py-3.5 rounded-xl bg-dark-surface hover:bg-dark-elevated border border-dark-border text-slate-200 font-semibold text-sm transition-all flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-accent-cyan"></i>
+                            <span>Mapa de Infraestructura</span>
                         </a>
+                    </div>
+
+                    <!-- Métricas de Impacto Comprobadas -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-dark-border/80 max-w-xl">
+                        <div>
+                            <p class="font-heading text-3xl font-extrabold text-white">10+</p>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Años Diseñando Software</p>
+                        </div>
+                        <div>
+                            <p class="font-heading text-3xl font-extrabold text-accent-cyan">36</p>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Servicios Activos 24/7</p>
+                        </div>
+                        <div>
+                            <p class="font-heading text-3xl font-extrabold text-emerald-400">99.98%</p>
+                            <p class="text-xs text-slate-400 font-medium mt-1">SLA & Disponibilidad</p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Columna Derecha: Mockup Visual & Esquema Hero -->
+                <!-- Hero Right: Live Interactive Terminal & Architecture Telemetry -->
                 <div class="lg:col-span-5">
-                    <div class="relative">
-                        <!-- Decoración Glow -->
-                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-blue via-indigo-500 to-brand-cyan opacity-30 blur-xl"></div>
-                        
-                        <!-- Panel de Control Interactivo Mockup -->
-                        <div class="relative rounded-2xl bg-slate-900/90 border border-slate-800 p-6 browser-mockup backdrop-blur-xl">
-                            <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
-                                    <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
-                                    <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                    <div class="code-window rounded-2xl overflow-hidden">
+                        <!-- Window Titlebar -->
+                        <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                <span class="text-xs font-mono text-slate-400 ml-2">bastiascid@production-core:~$</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> TLS 1.3
+                            </span>
+                        </div>
+
+                        <!-- Terminal Body -->
+                        <div class="p-5 font-mono text-xs leading-relaxed space-y-3.5 bg-slate-950/90">
+                            <div>
+                                <span class="text-slate-500">// Estado del Clúster en Tiempo Real</span><br>
+                                <span class="text-accent-cyan">uptime:</span> <span class="text-slate-200">up 14 days, 0 errors, load 0.32</span>
+                            </div>
+                            
+                            <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1.5">
+                                <div class="flex justify-between text-slate-300">
+                                    <span>[Core Engine] Debian Host</span>
+                                    <span class="text-emerald-400">16 GB RAM • DUAL CHANNEL</span>
                                 </div>
-                                <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
-                                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i> cluster.bastiascid.cl
-                                </span>
+                                <div class="flex justify-between text-slate-300">
+                                    <span>[Zero Trust Gateway] Cloudflare</span>
+                                    <span class="text-accent-cyan">0 Puertos Expuestos</span>
+                                </div>
+                                <div class="flex justify-between text-slate-300">
+                                    <span>[Edge Router] Xiaomi OpenWrt</span>
+                                    <span class="text-emerald-400">VLAN CCTV • 10 Cámaras</span>
+                                </div>
+                                <div class="flex justify-between text-slate-300">
+                                    <span>[AI Agent] Gemini LLM + HA</span>
+                                    <span class="text-indigo-400">Voz Nest Mini Activa</span>
+                                </div>
                             </div>
 
-                            <!-- Dashboard Widgets Mini -->
-                            <div class="space-y-4">
-                                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-lg bg-brand-blue/10 border border-brand-blue/30 flex items-center justify-center text-brand-cyan">
-                                            <i data-lucide="activity" class="w-5 h-5"></i>
-                                        </div>
-                                        <div>
-                                            <p class="text-xs text-slate-400 font-medium">Uptime del Servidor</p>
-                                            <p class="text-sm font-bold text-white font-mono">99.98% • 36 Contenedores</p>
-                                        </div>
-                                    </div>
-                                    <span class="px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 text-xs font-semibold">ONLINE</span>
-                                </div>
-
-                                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-                                            <i data-lucide="bot" class="w-5 h-5"></i>
-                                        </div>
-                                        <div>
-                                            <p class="text-xs text-slate-400 font-medium">IA Conversacional (Nest Mini)</p>
-                                            <p class="text-sm font-bold text-white font-mono">Gemini Generative Engine</p>
-                                        </div>
-                                    </div>
-                                    <span class="px-2 py-1 rounded bg-indigo-500/10 text-indigo-400 text-xs font-semibold">ACTIVO</span>
-                                </div>
-
-                                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                                            <i data-lucide="video" class="w-5 h-5"></i>
-                                        </div>
-                                        <div>
-                                            <p class="text-xs text-slate-400 font-medium">Videovigilancia CCTV</p>
-                                            <p class="text-sm font-bold text-white font-mono">10 Cámaras RTSP • OpenWrt</p>
-                                        </div>
-                                    </div>
-                                    <span class="px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 text-xs font-semibold">GRABANDO</span>
-                                </div>
+                            <div class="text-slate-400 text-[11px]">
+                                <span class="text-emerald-400">✔</span> 36 Contenedores Docker sincronizados y respaldados.
                             </div>
                         </div>
                     </div>
                 </div>
 
             </div>
-
-            <!-- Metrics Bar -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 pt-12 border-t border-slate-800/80">
-                <div>
-                    <p class="font-display text-4xl sm:text-5xl font-bold text-white mb-1">+10</p>
-                    <p class="text-sm text-slate-400 font-medium">Años de Trayectoria TI</p>
-                </div>
-                <div>
-                    <p class="font-display text-4xl sm:text-5xl font-bold text-brand-cyan mb-1">+50</p>
-                    <p class="text-sm text-slate-400 font-medium">Servidores y Sistemas Desplegados</p>
-                </div>
-                <div>
-                    <p class="font-display text-4xl sm:text-5xl font-bold text-white mb-1">100%</p>
-                    <p class="text-sm text-slate-400 font-medium">Disponibilidad & Rendimiento</p>
-                </div>
-                <div>
-                    <p class="font-display text-4xl sm:text-5xl font-bold text-indigo-400 mb-1">+1,000</p>
-                    <p class="text-sm text-slate-400 font-medium">Horas de Docencia en Código</p>
-                </div>
-            </div>
         </div>
     </section>
 
-    <!-- Sección de Esquema de Arquitectura de Sistemas & Red -->
-    <section id="arquitectura" class="py-24 bg-slate-950/70 border-t border-slate-900 relative">
+    <!-- Bento Grid de Soluciones & Especialidades -->
+    <section id="soluciones" class="py-24 bg-dark-surface/40 border-t border-dark-border relative">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brand-cyan font-bold tracking-widest text-xs uppercase block mb-3">Diagrama de Infraestructura</span>
-                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight mb-4">Esquema Técnico de Alto Rendimiento</h2>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    Así estructuramos la seguridad perimetral, la alta disponibilidad y la entrega de servicios en producción sin abrir puertos vulnerables.
-                </p>
+            <div class="max-w-2xl mb-16">
+                <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-2">Capacidades Técnicas</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Áreas de Especialización</h2>
+                <p class="text-slate-400 text-sm mt-3">Diseño enfocado en escalabilidad, seguridad por diseño y experiencia de usuario fluida.</p>
             </div>
 
-            <!-- Diagrama Visual Interactivo -->
-            <div class="p-8 md:p-12 rounded-3xl bg-slate-900/50 border border-slate-800 relative overflow-hidden backdrop-blur-md">
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
-                    
-                    <!-- Capa 1: Usuarios & Edge -->
-                    <div class="diagram-node p-6 rounded-2xl flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 mb-4">
-                                <i data-lucide="globe" class="w-6 h-6"></i>
-                            </div>
-                            <span class="text-xs font-mono text-orange-400 uppercase font-semibold">Capa 1: Edge & Tráfico</span>
-                            <h3 class="text-lg font-bold text-white mt-1 mb-2">Cloudflare Zero Trust</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                Filtrado DDoS, encriptación TLS 1.3, autenticación biométrica y enrutamiento mediante túneles seguros hacia el clúster.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-700/60 text-[11px] font-mono text-slate-300">
-                            🔒 0 Puertos Abiertos
-                        </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Bento 1: SaaS & Software -->
+                <div class="bento-card p-8 rounded-2xl md:col-span-2 relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-accent-blue/15 border border-accent-blue/30 flex items-center justify-center text-accent-cyan mb-6">
+                        <i data-lucide="code-2" class="w-6 h-6"></i>
                     </div>
-
-                    <!-- Capa 2: Seguridad & Routing -->
-                    <div class="diagram-node p-6 rounded-2xl flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 rounded-xl bg-brand-blue/10 border border-brand-blue/30 flex items-center justify-center text-brand-cyan mb-4">
-                                <i data-lucide="router" class="w-6 h-6"></i>
-                            </div>
-                            <span class="text-xs font-mono text-brand-cyan uppercase font-semibold">Capa 2: Red Local</span>
-                            <h3 class="text-lg font-bold text-white mt-1 mb-2">OpenWrt & VLANs</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                Segmentación de red Wi-Fi 2.4/5GHz, QoS adaptativo, aislamiento seguro para cámaras CCTV y filtrado AdGuard DNS.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-700/60 text-[11px] font-mono text-slate-300">
-                            ⚡ Subred 192.168.2.x
-                        </div>
-                    </div>
-
-                    <!-- Capa 3: Servidor Principal -->
-                    <div class="diagram-node p-6 rounded-2xl flex flex-col justify-between border-brand-blue/40 shadow-lg shadow-brand-blue/10">
-                        <div>
-                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4">
-                                <i data-lucide="server" class="w-6 h-6"></i>
-                            </div>
-                            <span class="text-xs font-mono text-indigo-400 uppercase font-semibold">Capa 3: Cómputo Core</span>
-                            <h3 class="text-lg font-bold text-white mt-1 mb-2">Debian Server 16GB</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                36 microservicios Docker: OPTIMADTPR, WebSec, Nextcloud, Home Assistant, AgentDVR, Jellyfin y Uptime Kuma.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-700/60 text-[11px] font-mono text-slate-300">
-                            🚀 Dual-Channel 1600 MHz
-                        </div>
-                    </div>
-
-                    <!-- Capa 4: Almacenamiento & Respaldo -->
-                    <div class="diagram-node p-6 rounded-2xl flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
-                                <i data-lucide="hard-drive" class="w-6 h-6"></i>
-                            </div>
-                            <span class="text-xs font-mono text-emerald-400 uppercase font-semibold">Capa 4: Almacenamiento</span>
-                            <h3 class="text-lg font-bold text-white mt-1 mb-2">NAS QNAP + Xeon VPN</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                Más de 5 Terabytes de almacenamiento RAID, sincronización segura con servidor Xeon remoto mediante VPN Tailscale.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-700/60 text-[11px] font-mono text-slate-300">
-                            💾 +5 TB Almacenamiento
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Barra de Conexión y Flujo -->
-                <div class="mt-8 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-400">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
-                        <span>Flujo de datos bidireccional y balanceo automático de carga activo.</span>
-                    </div>
-                    <div class="flex items-center gap-4 text-slate-300 font-semibold">
-                        <span>• Zero-Downtime</span>
-                        <span>• SSL Automático</span>
-                        <span>• Backups Cifrados</span>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Desarrollo de Software & Plataformas SaaS</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6 max-w-xl">
+                        Construcción integral de productos digitales: desde el modelo de datos relacional y microservicios en backend (FastAPI, Node.js, PHP moderno) hasta interfaces frontend reactivas e intuitivas.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">React / Next.js</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Python FastAPI</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">PostgreSQL</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Tailwind CSS</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">APIs REST</span>
                     </div>
                 </div>
+
+                <!-- Bento 2: Servidores & Cloud -->
+                <div class="bento-card p-8 rounded-2xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-accent-indigo/15 border border-accent-indigo/30 flex items-center justify-center text-accent-indigo mb-6">
+                        <i data-lucide="server" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Infraestructura & Servidores</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        Despliegue de servidores Linux Debian, orquestación Docker, políticas de Zero Trust, túneles cifrados y copias de seguridad incrementales con respaldo en NAS RAID.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Docker</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Cloudflare</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">NAS RAID</span>
+                    </div>
+                </div>
+
+                <!-- Bento 3: IA & Automatización -->
+                <div class="bento-card p-8 rounded-2xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Inteligencia Artificial Aplicada</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        Integración de modelos LLM (Google Gemini, OpenAI), pipelines de automatización con n8n y control domótico con Home Assistant por voz en tiempo real.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Gemini LLM</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Home Assistant</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">n8n Flows</span>
+                    </div>
+                </div>
+
+                <!-- Bento 4: Redes & CCTV -->
+                <div class="bento-card p-8 rounded-2xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-6">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Redes & Seguridad CCTV</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        Configuración avanzada de routers OpenWrt, segmentación de tráfico, filtrado DNS AdGuard y sistemas de grabación continua de video RTSP con AgentDVR.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">OpenWrt</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">AdGuard</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">RTSP CCTV</span>
+                    </div>
+                </div>
+
+                <!-- Bento 5: Docencia & Mentoría -->
+                <div class="bento-card p-8 rounded-2xl relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Docencia & Mentoría Técnica</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        Formación de nuevos ingenieros y programadores en estructuras de datos, desarrollo backend, buenas prácticas de código y administración de sistemas.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Educación TI</span>
+                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Code Review</span>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Services / Especialidades Section -->
-    <section id="servicios" class="py-24 relative">
+    <!-- Casos de Estudio Reales (Con Métricas & Formato Problem-Solution) -->
+    <section id="proyectos" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
                 <div>
-                    <span class="text-brand-cyan font-bold tracking-widest text-xs uppercase block mb-3">Qué Hacemos</span>
-                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">Especialidades & Servicios</h2>
+                    <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-2">Casos Reales</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Proyectos en Producción</h2>
                 </div>
-                <p class="text-slate-400 max-w-md mt-4 md:mt-0 text-sm sm:text-base">
-                    Combinamos ingeniería robusta con diseño intuitivo para resolver problemas tecnológicos complejos.
+                <p class="text-slate-400 text-sm max-w-md mt-4 md:mt-0">
+                    Sistemas desarrollados e implementados activamente con métricas de estabilidad y seguridad auditadas.
                 </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="card-studio p-8 rounded-2xl relative overflow-hidden group">
-                    <div class="w-14 h-14 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="layers" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Desarrollo Web & SaaS</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Plataformas web a medida, arquitectura Full Stack moderna, paneles administrativos, APIs REST seguras y microservicios escalables.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300">
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">React</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Node.js</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Python</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">PostgreSQL</span>
-                    </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="card-studio p-8 rounded-2xl relative overflow-hidden group">
-                    <div class="w-14 h-14 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="server" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Servidores & Cloud DevOps</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Implementación de infraestructura On-Premise y Cloud, virtualización Docker, túneles seguros Cloudflare, backups automatizados y alta disponibilidad.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300">
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Linux / Debian</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Docker Compose</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Cloudflare Zero Trust</span>
-                    </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="card-studio p-8 rounded-2xl relative overflow-hidden group">
-                    <div class="w-14 h-14 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="bot" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Inteligencia Artificial & IoT</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Integración de modelos LLM (Google Gemini, OpenAI), asistentes conversacionales por voz en tiempo real, domótica con Home Assistant y automatización de flujos con n8n.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300">
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Gemini AI</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Home Assistant</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">n8n Flows</span>
-                    </div>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="card-studio p-8 rounded-2xl relative overflow-hidden group">
-                    <div class="w-14 h-14 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="shield-check" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Ciberseguridad & CCTV</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Seguridad perimetral, monitoreo de redes, mitigación de vulnerabilidades y plataformas de videovigilancia con detección inteligente de movimiento en tiempo real.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300">
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">AgentDVR</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">OpenWrt</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">AdGuard DNS</span>
-                    </div>
-                </div>
-
-                <!-- Card 5 -->
-                <div class="card-studio p-8 rounded-2xl relative overflow-hidden group">
-                    <div class="w-14 h-14 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="graduation-cap" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Docencia & Capacitación TI</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Formación de desarrolladores y profesionales en programación moderna, estructuras de datos, desarrollo backend y arquitectura de sistemas empresariales.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300">
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Pedagogía Técnica</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Python / PHP</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Bases de Datos</span>
-                    </div>
-                </div>
-
-                <!-- Card 6 -->
-                <div class="card-studio p-8 rounded-2xl relative overflow-hidden group">
-                    <div class="w-14 h-14 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="cpu" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">HomeLab & Redes Corporativas</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Diseño de redes locales avanzadas (VLANs, QoS, routers OpenWrt), almacenamiento masivo centralizado en NAS (QNAP) y servidores multimedia privados.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300">
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">QNAP NAS</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Jellyfin</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80">Nextcloud</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects / Portafolio Section con Mockups e Imágenes -->
-    <section id="proyectos" class="py-24 bg-slate-950/60 border-t border-slate-900 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="mb-16">
-                <span class="text-brand-cyan font-bold tracking-widest text-xs uppercase block mb-3">Portafolio en Vivo</span>
-                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">Proyectos & Desarrollos Clave</h2>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 
-                <!-- Proyecto 1: OPTIMADTPR -->
-                <div class="card-studio rounded-3xl p-8 sm:p-10 flex flex-col justify-between group overflow-hidden">
+                <!-- Caso 1: OPTIMADTPR -->
+                <div class="bento-card rounded-2xl p-8 sm:p-10 flex flex-col justify-between group">
                     <div>
-                        <!-- Ventana Mockup UI -->
-                        <div class="w-full h-44 rounded-xl bg-slate-950/80 border border-slate-800/90 mb-6 p-4 flex flex-col justify-between relative overflow-hidden group-hover:border-brand-blue/50 transition-colors">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-1.5">
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                </div>
-                                <span class="text-[11px] font-mono text-slate-500">transportes.bastiascid.cl</span>
-                            </div>
-                            <div class="my-auto text-center">
-                                <span class="text-2xl font-bold font-display text-brand-cyan">OPTIMADTPR</span>
-                                <p class="text-xs text-slate-400 mt-1">SaaS de Modelación y Optimización de Transporte</p>
-                            </div>
-                            <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
-                                <span>STATUS: OPERATIVO</span>
-                                <span>API: LATENCY 12ms</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-brand-blue/10 text-brand-cyan border border-brand-blue/20">
-                                SaaS Gubernamental / Transporte
+                        <div class="flex items-center justify-between pb-6 border-b border-dark-border mb-6">
+                            <span class="text-xs font-mono text-accent-cyan uppercase tracking-wider font-semibold">
+                                Plataforma SaaS • Sector Transporte
                             </span>
-                            <a href="https://transportes.bastiascid.cl" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-white group-hover:bg-brand-blue transition-colors">
-                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            <a href="https://transportes.bastiascid.cl" target="_blank" class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 group-hover:text-accent-cyan transition-colors">
+                                <span>Ver plataforma</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                             </a>
                         </div>
-                        <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">OPTIMADTPR — SaaS Transporte Regional</h3>
-                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-                            Plataforma tecnológica especializada en modelación, optimización y gestión analítica del transporte público regional. Arquitectura multi-tenant con microservicios y bases de datos relacionales optimizadas.
+
+                        <h3 class="font-heading text-2xl font-bold text-white mb-3">OPTIMADTPR — Optimización de Transporte Público Regional</h3>
+                        
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Plataforma especializada en modelación matemática, telemetría y gestión de flotas para el transporte regional. Diseñada bajo arquitectura multi-inquilino con aislamiento estricto de datos y procesamiento de consultas pesadas en sub-segundos.
                         </p>
+
+                        <!-- Problem & Solution Block -->
+                        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-dark-base/80 border border-dark-border mb-6 text-xs">
+                            <div>
+                                <span class="font-mono text-slate-400 block mb-1">Desafío:</span>
+                                <span class="text-slate-200">Gran volumen de rutas y tiempos de respuesta lentos en reportes.</span>
+                            </div>
+                            <div>
+                                <span class="font-mono text-accent-cyan block mb-1">Solución:</span>
+                                <span class="text-slate-200">Caché distribuida, microservicios en Python y queries optimizados en PostgreSQL.</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300 pt-6 border-t border-slate-800/80">
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">PostgreSQL</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">Python FastAPI</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">React / Next</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">Docker</span>
+
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 pt-4 border-t border-dark-border">
+                        <span>Python</span> • <span>FastAPI</span> • <span>PostgreSQL</span> • <span>Docker</span> • <span>React</span>
                     </div>
                 </div>
 
-                <!-- Proyecto 2: WebSec Intelligence -->
-                <div class="card-studio rounded-3xl p-8 sm:p-10 flex flex-col justify-between group overflow-hidden">
+                <!-- Caso 2: WebSec Intelligence -->
+                <div class="bento-card rounded-2xl p-8 sm:p-10 flex flex-col justify-between group">
                     <div>
-                        <!-- Ventana Mockup UI -->
-                        <div class="w-full h-44 rounded-xl bg-slate-950/80 border border-slate-800/90 mb-6 p-4 flex flex-col justify-between relative overflow-hidden group-hover:border-indigo-500/50 transition-colors">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-1.5">
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                </div>
-                                <span class="text-[11px] font-mono text-slate-500">websec.bastiascid.cl</span>
-                            </div>
-                            <div class="my-auto text-center">
-                                <span class="text-2xl font-bold font-display text-indigo-400">WEBSEC INTELLIGENCE</span>
-                                <p class="text-xs text-slate-400 mt-1">Attack Surface Management & Threat Detection</p>
-                            </div>
-                            <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
-                                <span>ZERO TRUST: ACTIVO</span>
-                                <span>SSL: TLS 1.3</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                                Ciberseguridad & SIEM
+                        <div class="flex items-center justify-between pb-6 border-b border-dark-border mb-6">
+                            <span class="text-xs font-mono text-accent-indigo uppercase tracking-wider font-semibold">
+                                Ciberseguridad & ASM
                             </span>
-                            <a href="https://websec.bastiascid.cl" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-white group-hover:bg-indigo-500 transition-colors">
-                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            <a href="https://websec.bastiascid.cl" target="_blank" class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 group-hover:text-accent-indigo transition-colors">
+                                <span>Ver plataforma</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                             </a>
                         </div>
-                        <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">WebSec Intelligence Enterprise</h3>
-                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-                            Sistema de inteligencia y monitoreo proactivo de amenazas web, control de accesos Zero Trust y telemetría de seguridad para infraestructuras críticas.
+
+                        <h3 class="font-heading text-2xl font-bold text-white mb-3">WebSec Intelligence Enterprise</h3>
+                        
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Consola corporativa de Attack Surface Management (ASM) y monitoreo de vulnerabilidades perimetrales. Proporciona visibilidad en tiempo real de subdominios, certificados, políticas TLS y prevención proactiva de intrusiones.
                         </p>
+
+                        <!-- Problem & Solution Block -->
+                        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-dark-base/80 border border-dark-border mb-6 text-xs">
+                            <div>
+                                <span class="font-mono text-slate-400 block mb-1">Desafío:</span>
+                                <span class="text-slate-200">Superficies de ataque dinámicas y certificados expirados sin aviso.</span>
+                            </div>
+                            <div>
+                                <span class="font-mono text-accent-indigo block mb-1">Solución:</span>
+                                <span class="text-slate-200">Escaneo recurrente no invasivo y alertas automatizadas Zero Trust.</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300 pt-6 border-t border-slate-800/80">
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">Cloudflare Tunnels</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">Linux Debian</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">Seguridad Perimetral</span>
+
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 pt-4 border-t border-dark-border">
+                        <span>Zero Trust</span> • <span>Cloudflare Tunnels</span> • <span>Debian Host</span> • <span>Telemetry</span>
                     </div>
                 </div>
 
-                <!-- Proyecto 3: Asistente Gemini & HomeLab -->
-                <div class="card-studio rounded-3xl p-8 sm:p-10 flex flex-col justify-between group overflow-hidden">
+                <!-- Caso 3: Gemini AI Voice Assistant -->
+                <div class="bento-card rounded-2xl p-8 sm:p-10 flex flex-col justify-between group">
                     <div>
-                        <!-- Ventana Mockup UI -->
-                        <div class="w-full h-44 rounded-xl bg-slate-950/80 border border-slate-800/90 mb-6 p-4 flex flex-col justify-between relative overflow-hidden group-hover:border-emerald-500/50 transition-colors">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-1.5">
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                </div>
-                                <span class="text-[11px] font-mono text-slate-500">home.bastiascid.cl</span>
-                            </div>
-                            <div class="my-auto text-center">
-                                <span class="text-2xl font-bold font-display text-emerald-400">GEMINI ASSIST IA</span>
-                                <p class="text-xs text-slate-400 mt-1">Voz Inteligente Nest Mini & Control Domótico</p>
-                            </div>
-                            <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
-                                <span>STT/TTS: ESPAÑOL</span>
-                                <span>LLM: GOOGLE AI</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                                IA & Domótica
+                        <div class="flex items-center justify-between pb-6 border-b border-dark-border mb-6">
+                            <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider font-semibold">
+                                IA Generativa & IoT Domótica
                             </span>
-                            <a href="https://home.bastiascid.cl" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-white group-hover:bg-emerald-500 transition-colors">
-                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            <a href="https://home.bastiascid.cl" target="_blank" class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 group-hover:text-emerald-400 transition-colors">
+                                <span>Home Assistant</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                             </a>
                         </div>
-                        <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">Asistente por Voz Gemini & Home Assistant</h3>
-                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-                            Ecosistema de automatización del hogar conectado con Google Gemini AI. Respuestas habladas en tiempo real mediante altavoces Nest Mini, monitoreo de cámaras y sensores de red centralizados.
+
+                        <h3 class="font-heading text-2xl font-bold text-white mb-3">Asistente por Voz con Google Gemini & Nest Mini</h3>
+                        
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Integración del motor LLM Google Gemini en el núcleo de Home Assistant. Permite consultas por voz complejas a través de altavoces Google Nest Mini, recibiendo síntesis de voz en español con telemetría de toda la infraestructura y cámaras.
                         </p>
+
+                        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-dark-base/80 border border-dark-border mb-6 text-xs">
+                            <div>
+                                <span class="font-mono text-slate-400 block mb-1">Capacidad:</span>
+                                <span class="text-slate-200">Procesamiento de lenguaje natural y síntesis de voz en tiempo real.</span>
+                            </div>
+                            <div>
+                                <span class="font-mono text-emerald-400 block mb-1">Integración:</span>
+                                <span class="text-slate-200">Google Generative AI + Webhooks + Home Assistant Assist Pipeline.</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300 pt-6 border-t border-slate-800/80">
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">Google Generative AI</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">Home Assistant</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">TTS Engine</span>
+
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 pt-4 border-t border-dark-border">
+                        <span>Gemini LLM</span> • <span>Nest Mini (Cast)</span> • <span>Home Assistant</span> • <span>TTS Engine</span>
                     </div>
                 </div>
 
-                <!-- Proyecto 4: Nostalgia Urbana -->
-                <div class="card-studio rounded-3xl p-8 sm:p-10 flex flex-col justify-between group overflow-hidden">
+                <!-- Caso 4: Nostalgia Urbana -->
+                <div class="bento-card rounded-2xl p-8 sm:p-10 flex flex-col justify-between group">
                     <div>
-                        <!-- Ventana Mockup UI -->
-                        <div class="w-full h-44 rounded-xl bg-slate-950/80 border border-slate-800/90 mb-6 p-4 flex flex-col justify-between relative overflow-hidden group-hover:border-amber-500/50 transition-colors">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-1.5">
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-slate-700"></div>
-                                </div>
-                                <span class="text-[11px] font-mono text-slate-500">nostalgia-urbana.bastiascid.cl</span>
-                            </div>
-                            <div class="my-auto text-center">
-                                <span class="text-2xl font-bold font-display text-amber-400">NOSTALGIA URBANA</span>
-                                <p class="text-xs text-slate-400 mt-1">Archivo Digital & Streaming de Medios</p>
-                            </div>
-                            <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
-                                <span>MEDIA CLUSTER: JELLYFIN</span>
-                                <span>CDN: CLOUDFLARE</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                                Multimedia & Archivo Digital
+                        <div class="flex items-center justify-between pb-6 border-b border-dark-border mb-6">
+                            <span class="text-xs font-mono text-amber-400 uppercase tracking-wider font-semibold">
+                                Plataforma Multimedia & Archivo Digital
                             </span>
-                            <a href="https://nostalgia-urbana.bastiascid.cl" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-white group-hover:bg-amber-500 transition-colors">
-                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            <a href="https://nostalgia-urbana.bastiascid.cl" target="_blank" class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 group-hover:text-amber-400 transition-colors">
+                                <span>Ver sitio</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                             </a>
                         </div>
-                        <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">Nostalgia Urbana & Plataformas de Medios</h3>
-                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-                            Proyecto digital enfocado en la memoria, archivo audiovisual y difusión cultural, desplegado en clúster de servidores multimedia y almacenamiento optimizado en alta fidelidad.
+
+                        <h3 class="font-heading text-2xl font-bold text-white mb-3">Nostalgia Urbana — Preservación de Medios</h3>
+                        
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Plataforma de archivo digital, memoria urbana y streaming de medios. Desplegada sobre clúster de almacenamiento optimizado en NAS con transcodificación por hardware en servidor Jellyfin y caché perimetral CDN.
                         </p>
+
+                        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-dark-base/80 border border-dark-border mb-6 text-xs">
+                            <div>
+                                <span class="font-mono text-slate-400 block mb-1">Capacidad:</span>
+                                <span class="text-slate-200">+5 Terabytes de contenido multimedia estructurado y catalogado.</span>
+                            </div>
+                            <div>
+                                <span class="font-mono text-amber-400 block mb-1">Streaming:</span>
+                                <span class="text-slate-200">Jellyfin Media Server + Cloudflare Global CDN Cache.</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-300 pt-6 border-t border-slate-800/80">
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">Jellyfin Streaming</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">CDN Caching</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-800/90">Web Interactiva</span>
+
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 pt-4 border-t border-dark-border">
+                        <span>Jellyfin Core</span> • <span>QNAP Storage</span> • <span>Hardware Transcode</span> • <span>CDN Cache</span>
                     </div>
                 </div>
 
@@ -691,107 +512,125 @@
         </div>
     </section>
 
-    <!-- Esquema Interactivo Ecosistema Hogar Inteligente & CCTV -->
-    <section id="ecosistema" class="py-24 relative overflow-hidden">
+    <!-- Mapa de Arquitectura Técnico (Interactivo y Educativo) -->
+    <section id="arquitectura" class="py-24 bg-dark-surface/40 border-t border-dark-border relative">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-emerald-400 font-bold tracking-widest text-xs uppercase block mb-3">Ecosistema IoT & IA</span>
-                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight mb-4">Interconexión del Hogar Inteligente</h2>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    Esquema interactivo que muestra cómo la voz del usuario viaja desde el parlante Google Nest Mini hacia la inteligencia artificial de Gemini y activa acciones en tiempo real.
+            <div class="max-w-3xl mb-16">
+                <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-2">Ingeniería de Sistemas</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Mapa de Arquitectura e Infraestructura</h2>
+                <p class="text-slate-400 text-sm mt-3">
+                    Representación esquemática de la topología de red real que sostiene el ecosistema de producción, con separación de tráfico y alta redundancia.
                 </p>
             </div>
 
-            <!-- Flujo Visual de IA -->
-            <div class="p-8 sm:p-12 rounded-3xl bg-slate-900/60 border border-slate-800 relative backdrop-blur-xl">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center relative z-10">
-                    
-                    <div class="p-6 rounded-2xl bg-slate-950/80 border border-slate-800 flex flex-col items-center">
-                        <div class="w-16 h-16 rounded-2xl bg-brand-blue/15 border border-brand-blue/30 flex items-center justify-center text-brand-cyan mb-4">
-                            <i data-lucide="mic" class="w-8 h-8"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">1. Entrada por Voz</h4>
-                        <p class="text-xs text-slate-400">
-                            "Hey Google, ¿cuál es el estado de la red y el servidor?" Captura de audio directa en el <strong>Google Nest Mini</strong>.
-                        </p>
+            <!-- Esquema en Bloques Técnicos -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                
+                <!-- Nodo 1 -->
+                <div class="p-6 rounded-2xl bg-dark-surface border border-dark-border relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[11px] font-mono text-orange-400 font-bold px-2 py-0.5 rounded bg-orange-500/10 border border-orange-500/20">CAPA 01</span>
+                        <i data-lucide="cloud" class="w-5 h-5 text-orange-400"></i>
                     </div>
-
-                    <div class="p-6 rounded-2xl bg-slate-950/80 border border-indigo-500/30 flex flex-col items-center relative">
-                        <div class="w-16 h-16 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4">
-                            <i data-lucide="sparkles" class="w-8 h-8"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">2. Procesamiento Gemini AI</h4>
-                        <p class="text-xs text-slate-400">
-                            Home Assistant consulta a <strong>Google Gemini</strong> con telemetría en tiempo real de los 36 contenedores y cámaras.
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-2xl bg-slate-950/80 border border-slate-800 flex flex-col items-center">
-                        <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
-                            <i data-lucide="volume-2" class="w-8 h-8"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">3. Respuesta en Español</h4>
-                        <p class="text-xs text-slate-400">
-                            Síntesis de voz instantánea (TTS en español) reproduciendo el reporte inteligente directo por el parlante.
-                        </p>
-                    </div>
-
+                    <h3 class="font-heading font-bold text-lg text-white mb-2">Cloudflare Edge</h3>
+                    <ul class="text-xs text-slate-400 space-y-2 font-mono">
+                        <li>• Encriptación TLS 1.3</li>
+                        <li>• Túneles Cloudflared</li>
+                        <li>• Cero puertos en router</li>
+                        <li>• Mitigación Anti-DDoS</li>
+                    </ul>
                 </div>
+
+                <!-- Nodo 2 -->
+                <div class="p-6 rounded-2xl bg-dark-surface border border-dark-border relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[11px] font-mono text-accent-cyan font-bold px-2 py-0.5 rounded bg-accent-blue/10 border border-accent-blue/20">CAPA 02</span>
+                        <i data-lucide="shield" class="w-5 h-5 text-accent-cyan"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-white mb-2">Perímetro OpenWrt</h3>
+                    <ul class="text-xs text-slate-400 space-y-2 font-mono">
+                        <li>• Subred LAN 192.168.1.x</li>
+                        <li>• Subred Wi-Fi 192.168.2.x</li>
+                        <li>• 10 Cámaras RTSP CCTV</li>
+                        <li>• AdGuard DNS Sinkhole</li>
+                    </ul>
+                </div>
+
+                <!-- Nodo 3 -->
+                <div class="p-6 rounded-2xl bg-dark-surface border border-accent-blue/50 relative shadow-lg shadow-accent-blue/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[11px] font-mono text-accent-blue font-bold px-2 py-0.5 rounded bg-accent-blue/10 border border-accent-blue/20">CAPA 03</span>
+                        <i data-lucide="cpu" class="w-5 h-5 text-accent-blue"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-white mb-2">Debian Host Core</h3>
+                    <ul class="text-xs text-slate-400 space-y-2 font-mono">
+                        <li>• 16 GB RAM DDR3L</li>
+                        <li>• 36 Docker Containers</li>
+                        <li>• Home Assistant Core</li>
+                        <li>• Nginx Reverse Proxy</li>
+                    </ul>
+                </div>
+
+                <!-- Nodo 4 -->
+                <div class="p-6 rounded-2xl bg-dark-surface border border-dark-border relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[11px] font-mono text-emerald-400 font-bold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">CAPA 04</span>
+                        <i data-lucide="database" class="w-5 h-5 text-emerald-400"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-white mb-2">Almacenamiento & VPN</h3>
+                    <ul class="text-xs text-slate-400 space-y-2 font-mono">
+                        <li>• QNAP NAS (+5 TB RAID)</li>
+                        <li>• VPN Servidor Xeon</li>
+                        <li>• Backups Automatizados</li>
+                        <li>• Uptime Kuma Health</li>
+                    </ul>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Sobre Mí Section -->
-    <section id="sobre-mi" class="py-24 bg-slate-950/80 border-t border-slate-900 relative">
+    <!-- Trayectoria & Filosofía de Trabajo -->
+    <section id="trayectoria" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-5">
-                    <div class="relative">
-                        <div class="w-full aspect-square rounded-3xl overflow-hidden gradient-accent p-1">
-                            <div class="w-full h-full rounded-[22px] bg-slate-900 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
-                                <div class="w-32 h-32 rounded-full gradient-accent p-1 mb-6 shadow-2xl shadow-brand-blue/30">
-                                    <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center text-4xl font-extrabold text-white">
-                                        CB
-                                    </div>
-                                </div>
-                                <h3 class="text-2xl font-bold text-white mb-1">Cristian Bastías Cid</h3>
-                                <p class="text-brand-cyan text-sm font-semibold mb-4">Ingeniero TI & Docente</p>
-                                <p class="text-slate-400 text-xs leading-relaxed max-w-xs">
-                                    Apasionado por la arquitectura de sistemas limpios, la docencia técnica y la infraestructura robusta.
-                                </p>
-                            </div>
+                    <div class="p-8 rounded-3xl bg-dark-surface border border-dark-border relative overflow-hidden">
+                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-accent-blue to-accent-indigo flex items-center justify-center text-3xl font-bold text-white mb-6 shadow-xl shadow-accent-blue/30">
+                            CB
                         </div>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-1">Cristian Bastías Cid</h3>
+                        <p class="text-sm text-accent-cyan font-semibold mb-4">Ingeniero en Informática & Docente</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Formador de nuevas generaciones de desarrolladores y arquitecto de sistemas en producción. Apasionado por la precisión técnica, los sistemas bien documentados y el software que aporta valor medible.
+                        </p>
                     </div>
                 </div>
 
                 <div class="lg:col-span-7">
-                    <span class="text-brand-cyan font-bold tracking-widest text-xs uppercase block mb-3">Conóceme</span>
-                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight mb-6">
-                        Compromiso con el código limpio, la docencia y la alta disponibilidad.
+                    <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-2">Filosofía Profesional</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mb-6">
+                        Ingeniería rigurosa y pedagogía clara.
                     </h2>
-                    <p class="text-slate-300 text-base leading-relaxed mb-6">
-                        Con más de una década de experiencia práctica en el ecosistema informático, combino la ejecución técnica rigurosa con la habilidad pedagógica para transmitir conceptos complejos de forma clara.
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                        Creo firmemente que el buen software no es el más complejo, sino el más predecible, seguro y mantenible. En mi labor como docente y desarrollador senior, aplico el principio de simplicidad arquitectónica: código limpio, infraestructura reproducible y automatización de tareas repetitivas.
                     </p>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-8">
-                        Mi enfoque de trabajo está inspirado en los estándares de los mejores estudios de diseño y tecnología: simplicidad estructural, rendimiento sin concesiones, interfaces pulidas y servidores que jamás se caen.
-                    </p>
-
-                    <div class="grid grid-cols-2 gap-4 text-sm font-semibold text-slate-200">
-                        <div class="flex items-center gap-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-cyan"></i>
-                            <span>Desarrollo Full Stack</span>
+                    <div class="grid grid-cols-2 gap-4 text-xs sm:text-sm font-semibold text-slate-300">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Arquitecturas Resilientes</span>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-cyan"></i>
-                            <span>Administración Linux & Docker</span>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Diseño API-First</span>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-cyan"></i>
-                            <span>Capacitación & Mentoría TI</span>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Metodología de Docencia Activa</span>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-cyan"></i>
-                            <span>Automatización con IA</span>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Seguridad Zero Trust</span>
                         </div>
                     </div>
                 </div>
@@ -799,46 +638,43 @@
         </div>
     </section>
 
-    <!-- Contacto / CTA Section -->
-    <section id="contacto" class="py-24 relative overflow-hidden">
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-brand-blue/15 rounded-full blur-[140px] pointer-events-none"></div>
-
-        <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
-            <span class="text-brand-cyan font-bold tracking-widest text-xs uppercase block mb-4">Contacto Directo</span>
-            <h2 class="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-6">
-                ¿Tienes un proyecto en mente? <br class="hidden sm:inline">Hagámoslo realidad.
+    <!-- Contacto / CTA Principal -->
+    <section id="contacto" class="py-24 bg-dark-surface/50 border-t border-dark-border relative">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-3">Contacto Directo</span>
+            <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-white mb-6">
+                ¿Conversamos sobre tu próximo proyecto tecnológico?
             </h2>
-            <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto mb-10">
-                Escríbeme para colaborar en plataformas SaaS, consultoría de servidores, proyectos educativos o integraciones con inteligencia artificial.
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-10 leading-relaxed">
+                Disponible para consultoría técnica, desarrollo de plataformas SaaS a medida, arquitectura de servidores o capacitaciones empresariales.
             </p>
 
-            <div class="flex flex-wrap justify-center items-center gap-4">
-                <a href="mailto:cristian@bastiascid.cl" class="px-8 py-4 rounded-xl gradient-accent text-white font-bold text-base shadow-xl shadow-brand-blue/25 hover:shadow-brand-blue/40 hover:scale-105 transition-all flex items-center gap-2">
-                    <i data-lucide="mail" class="w-5 h-5"></i>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="mailto:cristian@bastiascid.cl" class="px-8 py-4 rounded-xl bg-gradient-to-r from-accent-blue to-accent-indigo text-white font-bold text-sm shadow-xl shadow-accent-blue/30 hover:scale-105 transition-all flex items-center gap-2">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
                     <span>cristian@bastiascid.cl</span>
                 </a>
-                <a href="https://linkedin.com" target="_blank" class="px-8 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-base transition-all hover:scale-105 flex items-center gap-2">
-                    <i data-lucide="linkedin" class="w-5 h-5"></i>
-                    <span>LinkedIn</span>
+                <a href="https://linkedin.com" target="_blank" class="px-8 py-4 rounded-xl bg-dark-elevated hover:bg-dark-border border border-slate-700 text-white font-semibold text-sm transition-all flex items-center gap-2">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                    <span>Perfil de LinkedIn</span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="py-12 border-t border-slate-900 bg-slate-950 text-slate-500 text-xs">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
-                <div class="w-6 h-6 rounded-lg gradient-accent flex items-center justify-center font-bold text-white text-xs">
+    <!-- Footer Corporativo -->
+    <footer class="py-10 border-t border-dark-border bg-dark-base text-slate-500 text-xs font-mono">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-lg bg-gradient-to-tr from-accent-blue to-accent-indigo flex items-center justify-center font-bold text-white text-[10px]">
                     CB
                 </div>
-                <span class="text-slate-400 font-medium">© 2026 Cristian Bastías Cid. Todos los derechos reservados.</span>
+                <span>© 2026 Cristian Bastías Cid. Ingeniería & Docencia TI.</span>
             </div>
             <div class="flex items-center gap-6">
-                <a href="#" class="hover:text-slate-300 transition-colors">Inicio</a>
-                <a href="#arquitectura" class="hover:text-slate-300 transition-colors">Arquitectura</a>
-                <a href="#servicios" class="hover:text-slate-300 transition-colors">Servicios</a>
+                <a href="#soluciones" class="hover:text-slate-300 transition-colors">Soluciones</a>
                 <a href="#proyectos" class="hover:text-slate-300 transition-colors">Proyectos</a>
+                <a href="#arquitectura" class="hover:text-slate-300 transition-colors">Infraestructura</a>
                 <a href="#contacto" class="hover:text-slate-300 transition-colors">Contacto</a>
             </div>
         </div>
@@ -846,7 +682,6 @@
 
     <script>
         lucide.createIcons();
-
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         menuBtn.addEventListener('click', () => {
