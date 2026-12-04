@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cristian Alberto Bastías Cid — Ingeniero en Informática, Arquitecto TI & Docente</title>
-    <meta name="description" content="Portafolio y CV oficial de Cristian Alberto Bastías Cid. Ingeniero de Ejecución en Informática mención Desarrollo de Sistemas, Arquitecto SaaS/TI y Docente EMTP en Machalí / Rancagua, Chile.">
+    <title>Cristian Alberto Bastías Cid — Ingeniero en Informática, Arquitecto de Sistemas & Docente</title>
+    <meta name="description" content="Portafolio profesional de Cristian Alberto Bastías Cid. Ingeniero de Ejecución en Informática mención Desarrollo de Sistemas, Arquitecto de Software e Infraestructura TI, y Docente EMTP en Machalí / Rancagua, Chile.">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Cristian Alberto Bastías Cid — Ingeniero de Software & Arquitecto TI">
-    <meta property="og:description" content="Ingeniería de software, plataformas SaaS, infraestructura de misión crítica, ciberseguridad, ciencia de datos y docencia técnica en Chile.">
+    <meta property="og:title" content="Cristian Alberto Bastías Cid — Ingeniero en Informática & Arquitecto TI">
+    <meta property="og:description" content="Desarrollo de plataformas SaaS, arquitectura cloud y servidores Linux, ciberseguridad, ciencia de datos y docencia técnico-profesional.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.bastiascid.cl">
 
-    <!-- Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Icons & Tailwind -->
+    <!-- Lucide Icons & Tailwind -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -26,24 +26,23 @@
             theme: {
                 extend: {
                     colors: {
-                        dark: {
-                            base: '#080c14',
-                            surface: '#0f172a',
-                            elevated: '#141e33',
-                            border: '#1e293b',
-                            hover: '#334155'
+                        ink: {
+                            950: '#09090b',
+                            900: '#111114',
+                            850: '#16161a',
+                            800: '#1d1d22',
+                            700: '#27272e'
                         },
-                        accent: {
-                            blue: '#0284c7',
-                            cyan: '#06b6d4',
-                            indigo: '#6366f1',
-                            emerald: '#10b981'
+                        brand: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7'
                         }
                     },
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Space Grotesk"', 'sans-serif'],
-                        mono: ['"Fira Code"', 'monospace']
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
                     }
                 }
             }
@@ -51,1042 +50,852 @@
     </script>
 
     <style>
-        body {
-            background-color: #080c14;
-            color: #f8fafc;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+        html, body {
+            background-color: #09090b;
+            color: #e4e4e7;
+            font-family: 'Inter', system-ui, sans-serif;
             overflow-x: hidden;
+            max-width: 100%;
         }
-        .glow-radial {
-            background: radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.18) 0%, rgba(99, 102, 241, 0.08) 40%, transparent 70%);
+        /* Subtle top spotlight inspired by Linear / Vercel */
+        .bg-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 60%, transparent 100%);
         }
-        .bento-card {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        .surface-card {
+            background: rgba(17, 17, 20, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.075);
+            transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
         }
-        .bento-card:hover {
-            border-color: rgba(6, 182, 212, 0.35);
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px -15px rgba(2, 132, 199, 0.2);
+        .surface-card:hover {
+            border-color: rgba(56, 189, 248, 0.32);
+            background: rgba(22, 22, 26, 0.9);
+            transform: translateY(-2px);
         }
-        .live-dot {
-            position: relative;
+        .pill-filter.active {
+            background-color: #f4f4f5;
+            color: #09090b;
+            border-color: #f4f4f5;
         }
-        .live-dot::before {
-            content: '';
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            background-color: #10b981;
-            border-radius: 50%;
-            top: 50%;
-            left: 14px;
-            transform: translateY(-50%);
-            box-shadow: 0 0 10px #10b981;
-            animation: pulse-ring 2.2s infinite;
+        .status-dot {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+            animation: statusPulse 2.4s infinite;
         }
-        @keyframes pulse-ring {
-            0% { transform: translateY(-50%) scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { transform: translateY(-50%) scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-            100% { transform: translateY(-50%) scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-        .code-window {
-            background: #030712;
-            border: 1px solid #1f2937;
-            box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8);
-        }
-        .filter-btn.active {
-            background: linear-gradient(to right, #0284c7, #6366f1);
-            color: #ffffff;
-            border-color: transparent;
+        @keyframes statusPulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+            70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
     </style>
 </head>
-<body class="selection:bg-cyan-500 selection:text-white antialiased">
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-    <!-- Top Glow Layer -->
-    <div class="fixed top-0 left-0 right-0 h-[650px] glow-radial pointer-events-none z-0"></div>
+    <!-- Subtle Architectural Grid Backdrop -->
+    <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+    <div class="fixed top-0 inset-x-0 h-[380px] bg-sky-500/[0.07] blur-[120px] pointer-events-none z-0"></div>
 
-    <!-- Navigation Header -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-dark-base/85 backdrop-blur-xl border-b border-dark-border/80 transition-all">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3.5 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-accent-blue to-accent-indigo flex items-center justify-center font-bold text-white shadow-lg shadow-accent-blue/20 group-hover:scale-105 transition-transform">
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-ink-950/80 backdrop-blur-xl border-b border-white/[0.06]">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 shrink-0 group">
+                <div class="w-8 h-8 rounded-lg bg-zinc-100 text-ink-950 font-display font-extrabold text-xs flex items-center justify-center tracking-tight group-hover:bg-brand-400 transition-colors">
                     CB
                 </div>
-                <div>
-                    <span class="font-heading font-bold text-lg text-white group-hover:text-accent-cyan transition-colors">Cristian Bastías Cid</span>
-                    <span class="text-xs block text-slate-400 font-medium">Software & Systems Architect</span>
-                </div>
+                <span class="font-display font-bold text-sm text-zinc-100 tracking-tight whitespace-nowrap">Cristian Bastías Cid</span>
             </a>
 
-            <!-- Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
-                <a href="#soluciones" class="hover:text-accent-cyan transition-colors">Soluciones</a>
-                <a href="#proyectos" class="hover:text-accent-cyan transition-colors">Proyectos</a>
-                <a href="#experiencia" class="hover:text-accent-cyan transition-colors">Experiencia</a>
-                <a href="#educacion" class="hover:text-accent-cyan transition-colors">Educación</a>
-                <a href="#certificaciones" class="hover:text-accent-cyan transition-colors">Certificaciones</a>
-                <a href="#contacto" class="hover:text-accent-cyan transition-colors">Contacto</a>
+            <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-zinc-400">
+                <a href="#enfoque" class="hover:text-zinc-100 transition-colors">Enfoque</a>
+                <a href="#proyectos" class="hover:text-zinc-100 transition-colors">Proyectos</a>
+                <a href="#experiencia" class="hover:text-zinc-100 transition-colors">Experiencia</a>
+                <a href="#educacion" class="hover:text-zinc-100 transition-colors">Educación</a>
+                <a href="#certificaciones" class="hover:text-zinc-100 transition-colors">Certificaciones</a>
             </nav>
 
-            <!-- CTA Actions -->
-            <div class="flex items-center gap-3">
-                <a href="CV_Cristian_Bastias.pdf" download="CV_Cristian_Bastias.pdf" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-dark-elevated hover:bg-dark-border border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition-all">
-                    <i data-lucide="download" class="w-4 h-4 text-accent-cyan"></i>
-                    <span>Descargar CV</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="CV_Cristian_Bastias.pdf" download="CV_Cristian_Bastias.pdf" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ink-850 hover:bg-ink-800 border border-white/10 text-zinc-200 text-xs font-medium transition-colors whitespace-nowrap">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span>CV PDF</span>
                 </a>
-                <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-dark-base font-bold text-xs sm:text-sm hover:bg-slate-200 transition-all hover:scale-105 shadow-md">
-                    <span>Contactar</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <a href="#contacto" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-100 hover:bg-white text-ink-950 text-xs font-semibold transition-colors whitespace-nowrap">
+                    <span>Contacto</span>
                 </a>
-                <button id="menu-btn" class="lg:hidden text-slate-300 hover:text-white p-2" aria-label="Abrir menú">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
+                <button id="menu-btn" class="md:hidden p-2 text-zinc-400 hover:text-white" aria-label="Abrir menú">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden px-6 py-5 bg-dark-surface border-t border-dark-border space-y-3">
-            <a href="#soluciones" class="block text-slate-300 hover:text-accent-cyan py-1.5 font-medium">Soluciones</a>
-            <a href="#proyectos" class="block text-slate-300 hover:text-accent-cyan py-1.5 font-medium">Proyectos</a>
-            <a href="#experiencia" class="block text-slate-300 hover:text-accent-cyan py-1.5 font-medium">Experiencia Laboral</a>
-            <a href="#educacion" class="block text-slate-300 hover:text-accent-cyan py-1.5 font-medium">Educación Formal</a>
-            <a href="#certificaciones" class="block text-slate-300 hover:text-accent-cyan py-1.5 font-medium">Certificaciones (15)</a>
-            <div class="pt-2 flex flex-wrap gap-3">
-                <a href="CV_Cristian_Bastias.pdf" download="CV_Cristian_Bastias.pdf" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-blue text-white text-xs font-bold">
-                    <i data-lucide="download" class="w-4 h-4"></i> Descargar CV PDF
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 py-4 bg-ink-900 border-t border-white/[0.06] space-y-2.5 text-sm">
+            <a href="#enfoque" class="block text-zinc-300 hover:text-white py-1">Enfoque</a>
+            <a href="#proyectos" class="block text-zinc-300 hover:text-white py-1">Proyectos</a>
+            <a href="#experiencia" class="block text-zinc-300 hover:text-white py-1">Experiencia</a>
+            <a href="#educacion" class="block text-zinc-300 hover:text-white py-1">Educación</a>
+            <a href="#certificaciones" class="block text-zinc-300 hover:text-white py-1">Certificaciones (15)</a>
+            <div class="pt-2 flex gap-2.5">
+                <a href="CV_Cristian_Bastias.pdf" download="CV_Cristian_Bastias.pdf" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-600 text-white text-xs font-semibold">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar CV
                 </a>
-                <a href="#contacto" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-dark-elevated border border-slate-700 text-accent-cyan text-xs font-bold">
-                    Contacto directo
+                <a href="#contacto" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ink-800 border border-white/10 text-zinc-200 text-xs font-semibold">
+                    Contacto
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative pt-32 pb-20 md:pt-44 md:pb-28 z-10">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Hero Left -->
-                <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-surface/90 border border-dark-border text-xs font-semibold text-emerald-400 mb-6 pl-9 relative live-dot">
-                        Machalí / Rancagua, Región de O'Higgins, Chile • Disponible para proyectos
-                    </div>
+    <main class="relative z-10">
 
-                    <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-6">
-                        Cristian Alberto <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-indigo">Bastías Cid</span>
-                    </h1>
+        <!-- Hero Section -->
+        <section class="pt-32 pb-20 md:pt-40 md:pb-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-                    <p class="text-lg text-slate-300 leading-relaxed font-normal mb-6 max-w-2xl">
-                        <strong>Ingeniero de Ejecución en Informática mención Desarrollo de Sistemas</strong>, Diplomado en Gestión de Proyectos Informáticos y Docente de Programación EMTP. Especialista en plataformas SaaS, ciencia de datos, arquitectura cloud, ciberseguridad e infraestructura de misión crítica.
-                    </p>
-
-                    <!-- Quick Contact & Languages Pills -->
-                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-slate-400 mb-8">
-                        <a href="mailto:bastiascid@gmail.com" class="hover:text-accent-cyan transition-colors flex items-center gap-1.5">
-                            <i data-lucide="mail" class="w-3.5 h-3.5 text-accent-cyan"></i> bastiascid@gmail.com
-                        </a>
-                        <a href="tel:+56983638533" class="hover:text-accent-cyan transition-colors flex items-center gap-1.5">
-                            <i data-lucide="phone" class="w-3.5 h-3.5 text-accent-cyan"></i> +56 9 8363 8533
-                        </a>
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="languages" class="w-3.5 h-3.5 text-emerald-400"></i> Español (Nativo) · Inglés (Básico)
-                        </span>
-                    </div>
-
-                    <!-- CTAs -->
-                    <div class="flex flex-wrap items-center gap-3.5 mb-12">
-                        <a href="CV_Cristian_Bastias.pdf" download="CV_Cristian_Bastias.pdf" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-accent-blue to-accent-indigo text-white font-bold text-sm shadow-xl shadow-accent-blue/25 hover:shadow-accent-blue/40 hover:scale-[1.02] transition-all flex items-center gap-2">
-                            <i data-lucide="file-down" class="w-4 h-4"></i>
-                            <span>Descargar CV (PDF)</span>
-                        </a>
-                        <a href="cv.html" target="_blank" class="px-5 py-3.5 rounded-xl bg-dark-surface hover:bg-dark-elevated border border-dark-border text-slate-200 font-semibold text-sm transition-all flex items-center gap-2">
-                            <i data-lucide="file-text" class="w-4 h-4 text-accent-cyan"></i>
-                            <span>Ver CV Web</span>
-                        </a>
-                        <a href="https://github.com/bastiascid" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-dark-surface hover:bg-dark-elevated border border-dark-border text-slate-300 hover:text-white transition-all" aria-label="GitHub">
-                            <span class="text-xs font-bold px-1">GitHub</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/bastiascid/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-dark-surface hover:bg-dark-elevated border border-dark-border text-slate-300 hover:text-accent-cyan transition-all" aria-label="LinkedIn">
-                            <span class="text-xs font-bold px-1">LinkedIn</span>
-                        </a>
-                    </div>
-
-                    <!-- Métricas de Impacto Comprobadas -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-dark-border/80">
-                        <div>
-                            <p class="font-heading text-3xl font-extrabold text-white">17+</p>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Años de Experiencia</p>
+                    <!-- Left Column: Positioning & Narrative -->
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-ink-900 border border-white/10 text-xs font-medium text-zinc-300 mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
+                            <span>Machalí / Rancagua, Chile · Disponible para consultoría y proyectos</span>
                         </div>
-                        <div>
-                            <p class="font-heading text-3xl font-extrabold text-accent-cyan">4</p>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Títulos & Diplomados</p>
+
+                        <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-zinc-50 tracking-tight leading-[1.1] mb-5">
+                            Ingeniería de software, infraestructura crítica y docencia TI.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl mb-7">
+                            Soy <strong class="text-zinc-100 font-semibold">Cristian Alberto Bastías Cid</strong>, Ingeniero de Ejecución en Informática mención Desarrollo de Sistemas y Docente de Programación EMTP. Diseño plataformas SaaS, arquitecturas Linux/Cloud seguras y soluciones basadas en datos, combinando rigor técnico con liderazgo operacional.
+                        </p>
+
+                        <!-- Primary Actions -->
+                        <div class="flex flex-wrap items-center gap-3 mb-8">
+                            <a href="CV_Cristian_Bastias.pdf" download="CV_Cristian_Bastias.pdf" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-100 hover:bg-white text-ink-950 font-semibold text-sm transition-all">
+                                <i data-lucide="file-down" class="w-4 h-4"></i>
+                                <span>Descargar CV (PDF)</span>
+                            </a>
+                            <a href="cv.html" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-ink-900 hover:bg-ink-850 border border-white/10 text-zinc-200 font-medium text-sm transition-all">
+                                <i data-lucide="file-text" class="w-4 h-4 text-brand-400"></i>
+                                <span>Ver CV Web</span>
+                            </a>
+                            <a href="#proyectos" class="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors">
+                                <span>Explorar proyectos</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </a>
                         </div>
-                        <div>
-                            <p class="font-heading text-3xl font-extrabold text-accent-indigo">15</p>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Certificaciones Verificadas</p>
-                        </div>
-                        <div>
-                            <p class="font-heading text-3xl font-extrabold text-emerald-400">36</p>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Contenedores Docker en producción</p>
+
+                        <!-- Direct Links Row -->
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-zinc-400 pt-6 border-t border-white/[0.07]">
+                            <a href="mailto:bastiascid@gmail.com" class="hover:text-zinc-100 transition-colors inline-flex items-center gap-1.5">
+                                <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-400"></i> bastiascid@gmail.com
+                            </a>
+                            <a href="tel:+56983638533" class="hover:text-zinc-100 transition-colors inline-flex items-center gap-1.5">
+                                <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-400"></i> +56 9 8363 8533
+                            </a>
+                            <a href="https://www.linkedin.com/in/bastiascid/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-100 transition-colors inline-flex items-center gap-1.5">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-brand-400"></i> LinkedIn
+                            </a>
+                            <a href="https://github.com/bastiascid" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-100 transition-colors inline-flex items-center gap-1.5">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-brand-400"></i> GitHub
+                            </a>
                         </div>
                     </div>
+
+                    <!-- Right Column: Executive Profile Card -->
+                    <div class="lg:col-span-5">
+                        <div class="surface-card rounded-2xl p-6 sm:p-7">
+                            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.07]">
+                                <div>
+                                    <p class="text-xs font-mono uppercase tracking-wider text-brand-400">Perfil Ejecutivo</p>
+                                    <p class="text-sm font-semibold text-zinc-100 mt-0.5">Resumen de Credenciales</p>
+                                </div>
+                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                    Verificado
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 mb-5">
+                                <div class="p-3.5 rounded-xl bg-ink-950/70 border border-white/[0.06]">
+                                    <p class="font-display text-2xl font-bold text-zinc-50">17+</p>
+                                    <p class="text-[11px] text-zinc-400 mt-0.5">Años de trayectoria laboral</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-ink-950/70 border border-white/[0.06]">
+                                    <p class="font-display text-2xl font-bold text-brand-400">4</p>
+                                    <p class="text-[11px] text-zinc-400 mt-0.5">Títulos y Diplomados</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-ink-950/70 border border-white/[0.06]">
+                                    <p class="font-display text-2xl font-bold text-zinc-50">15</p>
+                                    <p class="text-[11px] text-zinc-400 mt-0.5">Certificaciones verificables</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-ink-950/70 border border-white/[0.06]">
+                                    <p class="font-display text-2xl font-bold text-emerald-400">80</p>
+                                    <p class="text-[11px] text-zinc-400 mt-0.5">Personas lideradas en gerencia</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2.5 text-xs text-zinc-300 pt-4 border-t border-white/[0.07]">
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="text-zinc-500">Título Principal</span>
+                                    <span class="font-medium text-right">Ing. Ejecución en Informática (AIEP)</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="text-zinc-500">Postítulo</span>
+                                    <span class="font-medium text-right">Diplomado Gestión Proyectos TI (IACC)</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="text-zinc-500">Especialidades</span>
+                                    <span class="font-medium text-right">Arquitectura Cloud · Ciencia de Datos</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="text-zinc-500">Idiomas</span>
+                                    <span class="font-medium text-right">Español (Nativo) · Inglés (Básico)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
-
-                <!-- Hero Right: Live Interactive Terminal & Architecture Telemetry -->
-                <div class="lg:col-span-5">
-                    <div class="code-window rounded-2xl overflow-hidden">
-                        <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-                                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                                <span class="text-xs font-mono text-slate-400 ml-2">bastiascid@production-core:~$</span>
-                            </div>
-                            <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> VERIFIED PROFILE
-                            </span>
-                        </div>
-
-                        <div class="p-5 font-mono text-xs leading-relaxed space-y-3.5 bg-slate-950/90">
-                            <div>
-                                <span class="text-slate-500">// Resumen Ejecutivo del Perfil</span><br>
-                                <span class="text-accent-cyan">ingeniero:</span> <span class="text-slate-200">"Cristian Alberto Bastías Cid"</span><br>
-                                <span class="text-accent-cyan">ubicacion:</span> <span class="text-slate-200">"Machalí / Rancagua, Chile"</span>
-                            </div>
-                            
-                            <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1.5">
-                                <div class="flex justify-between text-slate-300">
-                                    <span>[Core] Ingeniería Informática</span>
-                                    <span class="text-emerald-400">IP AIEP (2020)</span>
-                                </div>
-                                <div class="flex justify-between text-slate-300">
-                                    <span>[PMO] Gestión Proyectos TI</span>
-                                    <span class="text-accent-cyan">Diplomado IACC (380h)</span>
-                                </div>
-                                <div class="flex justify-between text-slate-300">
-                                    <span>[Cloud & Data] Talento Digital</span>
-                                    <span class="text-indigo-400">Cloud (184h) + Data (168h)</span>
-                                </div>
-                                <div class="flex justify-between text-slate-300">
-                                    <span>[SecOps] Ciberseguridad</span>
-                                    <span class="text-emerald-400">Google + USACH + CompTIA</span>
-                                </div>
-                            </div>
-
-                            <div class="text-slate-400 text-[11px]">
-                                <span class="text-emerald-400">✔</span> 36 Contenedores Docker activos 24/7 y credenciales verificables.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Bento Grid de Soluciones & Especialidades -->
-    <section id="soluciones" class="py-24 bg-dark-surface/40 border-t border-dark-border relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="max-w-2xl mb-16">
-                <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-2">Capacidades Técnicas</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Áreas de Especialización</h2>
-                <p class="text-slate-400 text-sm mt-3">Ingeniería de software, ciencia de datos, arquitectura cloud y liderazgo pedagógico.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bento-card p-8 rounded-2xl md:col-span-2 relative overflow-hidden">
-                    <div class="w-12 h-12 rounded-xl bg-accent-blue/15 border border-accent-blue/30 flex items-center justify-center text-accent-cyan mb-6">
-                        <i data-lucide="code-2" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold text-white mb-3">Desarrollo de Software, Ciencia de Datos & SaaS</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-6 max-w-xl">
-                        Construcción integral de productos digitales, análisis de datos y algoritmos de optimización operacional: microservicios en Python (FastAPI), Node.js y PHP moderno, junto con interfaces reactivas en React/Next.js y bases de datos PostgreSQL, MySQL y SQL Server.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Python & Data Science</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">React / Next.js</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">PostgreSQL / SQL</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Java / PHP</span>
-                    </div>
+        <!-- 3 Pilares de Valor -->
+        <section id="enfoque" class="py-20 border-t border-white/[0.06]">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="max-w-2xl mb-12">
+                    <p class="text-xs font-mono uppercase tracking-widest text-brand-400 mb-2">Propuesta de Valor</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-50 tracking-tight">Tres pilares integrados</h2>
+                    <p class="text-sm text-zinc-400 mt-2">Una combinación poco común: arquitectura de software en producción, dominio real de infraestructura/redes y formación de talento técnico.</p>
                 </div>
 
-                <div class="bento-card p-8 rounded-2xl relative overflow-hidden">
-                    <div class="w-12 h-12 rounded-xl bg-accent-indigo/15 border border-accent-indigo/30 flex items-center justify-center text-accent-indigo mb-6">
-                        <i data-lucide="cloud-cog" class="w-6 h-6"></i>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="surface-card rounded-2xl p-7">
+                        <div class="w-10 h-10 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400 mb-5">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-zinc-100 mb-2">Software, SaaS & Datos</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Diseño y desarrollo de plataformas web multi-tenant, APIs REST, modelación matemática y análisis de datos para la toma de decisiones operacionales.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-zinc-300">
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">FastAPI</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">React / Next.js</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">PostgreSQL</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">PHP / Java</span>
+                        </div>
                     </div>
-                    <h3 class="font-heading text-xl font-bold text-white mb-3">Arquitectura Cloud & Servidores</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                        Especialidad certificada en Arquitectura Cloud (184h), servidores Linux Debian, contenedores Docker, túneles Cloudflare Zero Trust y almacenamiento NAS RAID.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">AWS / Cloud</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Docker</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Linux Debian</span>
-                    </div>
-                </div>
 
-                <div class="bento-card p-8 rounded-2xl relative overflow-hidden">
-                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-6">
-                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    <div class="surface-card rounded-2xl p-7">
+                        <div class="w-10 h-10 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400 mb-5">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-zinc-100 mb-2">Cloud, Redes & Ciberseguridad</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Administración de servidores Linux, contenedores Docker, túneles Cloudflare Zero Trust, redes segmentadas OpenWrt, almacenamiento NAS RAID y seguridad OT/TI.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-zinc-300">
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">Linux Debian</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">Docker</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">AWS Cloud</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">Zero Trust</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">CCNA / OpenWrt</span>
+                        </div>
                     </div>
-                    <h3 class="font-heading text-xl font-bold text-white mb-3">Ciberseguridad & Redes</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                        Formación en Ciberseguridad Industrial (USACH), Google Cybersecurity, CompTIA Security+ y conectividad de redes (OpenWrt, VLANs, AdGuard DNS, CCTV IP).
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">SecOps / OT</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Redes & CCNA</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">OpenWrt</span>
-                    </div>
-                </div>
 
-                <div class="bento-card p-8 rounded-2xl relative overflow-hidden">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
-                        <i data-lucide="sparkles" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold text-white mb-3">IA Aplicada & Automatización</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                        Integración de modelos generativos (Google Gemini, OpenAI), flujos n8n y domótica avanzada por voz en tiempo real con Home Assistant.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Google AI</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Home Assistant</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">n8n</span>
-                    </div>
-                </div>
-
-                <div class="bento-card p-8 rounded-2xl relative overflow-hidden">
-                    <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6">
-                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-heading text-xl font-bold text-white mb-3">Docencia EMTP & Gestión</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                        Docencia en especialidad de Programación, evaluación formativa basada en datos (UDD), liderazgo operacional de equipos de hasta 80 personas y gestión de proyectos.
-                    </p>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">Docencia TP</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">ABP & Datos</span>
-                        <span class="px-3 py-1 rounded-md bg-dark-elevated border border-slate-700/60">PMO / KPIs</span>
+                    <div class="surface-card rounded-2xl p-7">
+                        <div class="w-10 h-10 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400 mb-5">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-zinc-100 mb-2">Liderazgo, Gestión & Docencia</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Experiencia gerencial liderando 80 personas bajo KPIs, gestión de proyectos informáticos y docencia técnico-profesional en especialidad de Programación.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-zinc-300">
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">Docencia EMTP</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">ABP</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">Gestión TI</span>
+                            <span class="px-2.5 py-1 rounded bg-ink-950 border border-white/[0.07]">KPIs</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Casos de Estudio / Proyectos en Producción -->
-    <section id="proyectos" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
-                <div>
-                    <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-2">Casos Reales</span>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Proyectos en Producción</h2>
+        <!-- Proyectos Destacados -->
+        <section id="proyectos" class="py-20 border-t border-white/[0.06] bg-ink-900/30">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-widest text-brand-400 mb-2">Trabajo Seleccionado</p>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-50 tracking-tight">Proyectos en Producción</h2>
+                    </div>
+                    <p class="text-sm text-zinc-400 max-w-md">Sistemas reales desplegados y operados en infraestructura propia y nube.</p>
                 </div>
-                <p class="text-slate-400 text-sm max-w-md mt-4 md:mt-0">
-                    Sistemas desarrollados e implementados activamente con métricas de estabilidad y seguridad auditadas.
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <!-- Proyecto 1 -->
+                    <article class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="text-[11px] font-mono text-brand-400 uppercase tracking-wider">SaaS · Transporte Público</span>
+                                <a href="https://transportes.bastiascid.cl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-zinc-300 hover:text-brand-400 transition-colors">
+                                    <span>Visitar</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-zinc-50 mb-2.5">OPTIMA DTPR — Optimización de Transporte Regional</h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                                Plataforma SaaS para modelación de transporte público regional, cálculo de flota, dimensionamiento de personal de conducción bajo Art. 25 bis del Código del Trabajo e ingesta geodésica KMZ/KML.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/[0.06] flex flex-wrap gap-2 text-[11px] font-mono text-zinc-400">
+                            <span>Next.js</span><span>·</span><span>Python FastAPI</span><span>·</span><span>PostgreSQL</span><span>·</span><span>Docker</span><span>·</span><span>Cloudflare</span>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 2 -->
+                    <article class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="text-[11px] font-mono text-brand-400 uppercase tracking-wider">Ciberseguridad · ASM</span>
+                                <a href="https://websec.bastiascid.cl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-zinc-300 hover:text-brand-400 transition-colors">
+                                    <span>Visitar</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-zinc-50 mb-2.5">WebSec Intelligence Enterprise</h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                                Plataforma de gestión de superficie de ataque (ASM) y auditoría de seguridad web: monitoreo de subdominios, políticas TLS, cabeceras de seguridad y control perimetral Zero Trust.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/[0.06] flex flex-wrap gap-2 text-[11px] font-mono text-zinc-400">
+                            <span>Zero Trust</span><span>·</span><span>Cloudflare Tunnels</span><span>·</span><span>Linux Debian</span><span>·</span><span>SecOps</span>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 3 -->
+                    <article class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="text-[11px] font-mono text-brand-400 uppercase tracking-wider">IA Aplicada · IoT</span>
+                                <a href="https://home.bastiascid.cl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-zinc-300 hover:text-brand-400 transition-colors">
+                                    <span>Home Assistant</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-zinc-50 mb-2.5">Asistente por Voz Gemini & Telemetría HomeLab</h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                                Integración de Google Gemini sobre Home Assistant con síntesis de voz en español hacia Google Nest Mini, entregando reportes en tiempo real de red, contenedores Docker y videovigilancia.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/[0.06] flex flex-wrap gap-2 text-[11px] font-mono text-zinc-400">
+                            <span>Google Gemini</span><span>·</span><span>Home Assistant</span><span>·</span><span>Python</span><span>·</span><span>Webhooks</span>
+                        </div>
+                    </article>
+
+                    <!-- Proyecto 4 -->
+                    <article class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="text-[11px] font-mono text-brand-400 uppercase tracking-wider">Infraestructura · Medios</span>
+                                <a href="https://nostalgia-urbana.bastiascid.cl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-zinc-300 hover:text-brand-400 transition-colors">
+                                    <span>Visitar</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-zinc-50 mb-2.5">Nostalgia Urbana & Clúster Privado</h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                                Proyecto de archivo digital y difusión cultural soportado sobre servidor Linux propio (36 contenedores Docker), almacenamiento NAS QNAP en RAID y distribución perimetral con Cloudflare.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/[0.06] flex flex-wrap gap-2 text-[11px] font-mono text-zinc-400">
+                            <span>Node.js</span><span>·</span><span>QNAP NAS</span><span>·</span><span>Jellyfin</span><span>·</span><span>Cloudflare CDN</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiencia Laboral (Timeline Editorial) -->
+        <section id="experiencia" class="py-20 border-t border-white/[0.06]">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-widest text-brand-400 mb-2">Trayectoria</p>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-50 tracking-tight">Experiencia Laboral</h2>
+                    </div>
+                    <a href="CV_Cristian_Bastias.pdf" download="CV_Cristian_Bastias.pdf" class="inline-flex items-center gap-1.5 text-xs font-mono text-brand-400 hover:text-zinc-100 transition-colors">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar CV completo (PDF)
+                    </a>
+                </div>
+
+                <div class="relative border-l border-white/10 ml-3 space-y-8">
+
+                    <!-- Exp 1 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-ink-950"></span>
+                        <div class="surface-card rounded-2xl p-6 sm:p-7">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                <h3 class="font-display text-lg font-bold text-zinc-50">Profesor Especialidad Programación & Profesor Jefe</h3>
+                                <span class="text-xs font-mono text-emerald-400 shrink-0">Marzo 2019 – Actualidad</span>
+                            </div>
+                            <p class="text-sm font-medium text-brand-400 mb-3">Colegio Ena Bellemans Montti</p>
+                            <ul class="text-sm text-zinc-400 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>Liderazgo en la implementación y consolidación de la Especialidad Técnico-Profesional de Programación (EMTP).</li>
+                                <li>Docencia especializada en Programación, Bases de Datos, Desarrollo Web, Sistemas Operativos y Redes bajo metodologías activas (ABP) y uso de datos para evaluación formativa.</li>
+                                <li>Jefatura de curso con acompañamiento integral, formativo y socioemocional de los estudiantes.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Exp 2 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-ink-950"></span>
+                        <div class="surface-card rounded-2xl p-6 sm:p-7">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                <h3 class="font-display text-lg font-bold text-zinc-50">Asesor de Tecnologías TI / Software & Systems Architect</h3>
+                                <span class="text-xs font-mono text-emerald-400 shrink-0">Enero 2015 – Actualidad</span>
+                            </div>
+                            <p class="text-sm font-medium text-brand-400 mb-3">Consultoría Independiente</p>
+                            <ul class="text-sm text-zinc-400 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>Diseño y desarrollo de plataformas SaaS a medida, destacando <em>OPTIMA DTPR</em> para modelación y optimización de transporte público regional.</li>
+                                <li>Asesorías tecnológicas integrales para empresas e instituciones: arquitectura de software, servidores Linux/Docker, redes corporativas, seguridad Zero Trust y modernización TI.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Exp 3 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-500 ring-4 ring-ink-950"></span>
+                        <div class="surface-card rounded-2xl p-6 sm:p-7">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                <h3 class="font-display text-lg font-bold text-zinc-50">Gerente de Operaciones y Tecnologías</h3>
+                                <span class="text-xs font-mono text-zinc-400 shrink-0">Enero 2020 – Junio 2021</span>
+                            </div>
+                            <p class="text-sm font-medium text-brand-400 mb-3">CordilleraBus S.A. <span class="text-zinc-400 font-normal">· 80 personas a cargo</span></p>
+                            <ul class="text-sm text-zinc-400 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>Dirección operacional y tecnológica liderando un equipo de 80 personas.</li>
+                                <li>Evaluación e implementación de sistemas tecnológicos para el transporte, gestión basada en KPIs y supervisión de infraestructura TI.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Exp 4 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-500 ring-4 ring-ink-950"></span>
+                        <div class="surface-card rounded-2xl p-6 sm:p-7">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                <h3 class="font-display text-lg font-bold text-zinc-50">Encargado de Comercialización & Supervisor Técnico</h3>
+                                <span class="text-xs font-mono text-zinc-400 shrink-0">Diciembre 2009 – Enero 2020</span>
+                            </div>
+                            <p class="text-sm font-medium text-brand-400 mb-4">CVX-R S.A.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div class="p-3.5 rounded-xl bg-ink-950/70 border border-white/[0.06]">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-semibold text-zinc-100">Encargado de Comercialización</span>
+                                        <span class="font-mono text-brand-400">Dic 2014 – Ene 2020</span>
+                                    </div>
+                                    <p class="text-zinc-400">Responsable del área de comercialización de la compañía.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-ink-950/70 border border-white/[0.06]">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-semibold text-zinc-100">Supervisor Técnico</span>
+                                        <span class="font-mono text-zinc-400">Dic 2009 – Dic 2014</span>
+                                    </div>
+                                    <p class="text-zinc-400">Supervisión técnica y continuidad de la operación.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Educación Formal -->
+        <section id="educacion" class="py-20 border-t border-white/[0.06] bg-ink-900/30">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="max-w-2xl mb-12">
+                    <p class="text-xs font-mono uppercase tracking-widest text-brand-400 mb-2">Formación Académica</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-50 tracking-tight">Educación Formal</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="surface-card rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400 shrink-0">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-mono text-emerald-400">Titulado el 16/11/2020 · 8 semestres</p>
+                            <h3 class="font-display text-base font-bold text-zinc-50 mt-1">Ingeniero de Ejecución en Informática mención Desarrollo de Sistemas</h3>
+                            <p class="text-sm text-zinc-400 mt-0.5">Instituto Profesional AIEP</p>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400 shrink-0">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-mono text-brand-400">Diplomado · 380 horas</p>
+                            <h3 class="font-display text-base font-bold text-zinc-50 mt-1">Diplomado en Gestión de Proyectos Informáticos</h3>
+                            <p class="text-sm text-zinc-400 mt-0.5">IACC</p>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-zinc-800 border border-white/10 flex items-center justify-center text-zinc-300 shrink-0">
+                            <i data-lucide="network" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-mono text-zinc-400">Titulado el 09/12/2009</p>
+                            <h3 class="font-display text-base font-bold text-zinc-50 mt-1">Técnico de Nivel Superior en Conectividad y Redes</h3>
+                            <p class="text-sm text-zinc-400 mt-0.5">Instituto Profesional de Chile</p>
+                        </div>
+                    </div>
+
+                    <div class="surface-card rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-zinc-800 border border-white/10 flex items-center justify-center text-zinc-300 shrink-0">
+                            <i data-lucide="message-square" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-mono text-zinc-400">Titulado el 22/02/2010</p>
+                            <h3 class="font-display text-base font-bold text-zinc-50 mt-1">Técnico en Comunicación y Relaciones Públicas</h3>
+                            <p class="text-sm text-zinc-400 mt-0.5">Instituto Profesional AIEP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificaciones y Cursos Verificados (15) -->
+        <section id="certificaciones" class="py-20 border-t border-white/[0.06]">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-widest text-brand-400 mb-2">Formación Continua</p>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-50 tracking-tight">Certificaciones y Cursos Verificados</h2>
+                        <p class="text-sm text-zinc-400 mt-1.5">15 credenciales verificables con respaldo oficial y enlaces directos.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" id="cert-filters">
+                        <button data-filter="all" class="pill-filter active px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-ink-900 text-zinc-300 transition-colors">Todas (15)</button>
+                        <button data-filter="ia-datos" class="pill-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-ink-900 text-zinc-300 hover:text-white transition-colors">IA & Datos</button>
+                        <button data-filter="cloud-sec" class="pill-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-ink-900 text-zinc-300 hover:text-white transition-colors">Cloud & Ciberseguridad</button>
+                        <button data-filter="gestion-mineria" class="pill-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-ink-900 text-zinc-300 hover:text-white transition-colors">Gestión & Minería</button>
+                        <button data-filter="docencia" class="pill-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-ink-900 text-zinc-300 hover:text-white transition-colors">Docencia EMTP</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="cert-grid">
+
+                    <!-- 1 -->
+                    <div data-category="docencia" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>Noviembre 2026 · 8 h</span>
+                                <span class="text-emerald-400">Folio 534243</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Bootcamp Evaluación Formativa & Uso de Datos EMTP</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Universidad del Desarrollo (UDD Lifelong Learning)</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="certificates/Certificado_Bootcamp_UDD_Evaluacion_Formativa_EMTP_Cristian_Bastias.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="file-check" class="w-3.5 h-3.5"></i> Ver Certificado PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 2 -->
+                    <div data-category="ia-datos" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>28 jun 2026 · ~1 h</span>
+                                <span class="text-brand-400">Nota 80%</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Introduction to AI</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Google (Coursera) · ID: W1843QY5GS9C</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="https://www.coursera.org/account/accomplishments/verify/W1843QY5GS9C" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 3 -->
+                    <div data-category="gestion-mineria" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>05 abr 2026 · 30 h</span>
+                                <span class="text-brand-400">Nota 83.33%</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Planificación Estratégica del Negocio Minero</h3>
+                            <p class="text-xs text-zinc-400 mt-1">OTEC Mine-Class SpA</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-[11px] font-mono text-zinc-500 break-all">
+                            ID: d85c742b-67e3-4ae1-a261-13194bbf6f74
+                        </div>
+                    </div>
+
+                    <!-- 4 -->
+                    <div data-category="gestion-mineria" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>02 abr 2026 · 60 h</span>
+                                <span class="text-zinc-400">Mine-Class</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Emprende en Minería</h3>
+                            <p class="text-xs text-zinc-400 mt-1">OTEC Mine-Class SpA</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="certificates/Cerrtificado%20emprende%20en%20la%20mineria.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="file-check" class="w-3.5 h-3.5"></i> Ver Certificado PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 5 -->
+                    <div data-category="gestion-mineria" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>02 abr 2026 · 60 h</span>
+                                <span class="text-brand-400">Nota 80.00%</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Gestión de Proyectos Mineros</h3>
+                            <p class="text-xs text-zinc-400 mt-1">OTEC Mine-Class SpA · ID: aba2fd22-69e1-4779-8972-09340682ac7b</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="certificates/aba2fd22-69e1-4779-8972-09340682ac7b%20(1).pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="file-check" class="w-3.5 h-3.5"></i> Ver Certificado PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 6 -->
+                    <div data-category="gestion-mineria" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>02 abr 2026 · ~2 h</span>
+                                <span class="text-emerald-400">Nota 91.66%</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Business Analysis & Process Management</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Coursera · ID: KXQT14IF1VEY</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs">
+                            <a href="https://www.coursera.org/account/accomplishments/verify/KXQT14IF1VEY" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar Coursera
+                            </a>
+                            <a href="certificates/Coursera%20KXQT14IF1VEY.pdf" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-zinc-100 font-mono text-[11px]">PDF ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- 7 -->
+                    <div data-category="ia-datos" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>16 oct 2025 · 168 h</span>
+                                <span class="text-emerald-400">Especialidad</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">CIENCIA DE DATOS - ESPECIALIDAD</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Talento Digital para Chile (Acreditta)</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="https://www.acreditta.com/credential/a9bbe4eb-abe2-4f36-b09e-7a34559be61a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="award" class="w-3.5 h-3.5"></i> Ver Credencial Acreditta
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 8 -->
+                    <div data-category="cloud-sec" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>04 jul 2025 · 15 h</span>
+                                <span class="text-emerald-400">Nota 7/7</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Fundamentos de Ciberseguridad Industrial (Essentials)</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Capacitación USACH</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="https://www.credly.com/badges/7ac3a14e-c370-48b0-aa3d-1d54beace6b7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="shield" class="w-3.5 h-3.5"></i> Ver Insignia Credly
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 9 -->
+                    <div data-category="cloud-sec" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>20 feb 2025 · 36 min</span>
+                                <span class="text-zinc-400">SY0-701</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Introducción a CompTIA Security+ (SY0-701)</h3>
+                            <p class="text-xs text-zinc-400 mt-1">LinkedIn Learning</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="https://www.linkedin.com/learning/certificates/ccb986031f769bcd7d0fc2151baa52a21f5fd2d03c015b7941778303290fd4ba/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar Certificado
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 10 -->
+                    <div data-category="ia-datos" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>17 feb 2025 · ~6 h</span>
+                                <span class="text-emerald-400">Nota 90%</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Google AI Essentials (Fundamentos de IA de Google)</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Google (Coursera) · ID: K9KPNLQVXAHO</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="https://www.coursera.org/account/accomplishments/verify/K9KPNLQVXAHO" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 11 -->
+                    <div data-category="cloud-sec" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>08 sep 2024 · ~25 h</span>
+                                <span class="text-emerald-400">Nota 90.36%</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Herramientas del oficio: Linux y SQL</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Google (Coursera) · ID: NGZ4LSTZIHDD</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="https://www.coursera.org/account/accomplishments/verify/NGZ4LSTZIHDD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 12 -->
+                    <div data-category="cloud-sec" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>27 ago 2024 · ~14 h</span>
+                                <span class="text-emerald-400">Nota 92.28%</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Conexión y protección: Redes y seguridad de redes</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Google (Coursera) · ID: XLONJFB7OJ6J</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="https://www.coursera.org/account/accomplishments/verify/XLONJFB7OJ6J" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 13 -->
+                    <div data-category="cloud-sec" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>29 jul 2024 · ~12 h</span>
+                                <span class="text-emerald-400">Nota 96.43%</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Ve a lo seguro: Gestiona los riesgos de seguridad</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Google (Coursera) · ID: GJMA22NGNFUN</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="https://www.coursera.org/account/accomplishments/verify/GJMA22NGNFUN" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 14 -->
+                    <div data-category="cloud-sec" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>20 jun 2024 · ~13 h</span>
+                                <span class="text-brand-400">Nota 88.91%</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">Fundamentos de la ciberseguridad</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Google (Coursera) · ID: VZRJY9E83G54</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="https://www.coursera.org/account/accomplishments/verify/VZRJY9E83G54" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 15 -->
+                    <div data-category="cloud-sec" class="cert-item surface-card rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                                <span>13 may 2024 · 184 h</span>
+                                <span class="text-emerald-400">Especialidad</span>
+                            </div>
+                            <h3 class="font-display text-sm font-bold text-zinc-100 leading-snug">ARQUITECTURA CLOUD - ESPECIALIDAD</h3>
+                            <p class="text-xs text-zinc-400 mt-1">Talento Digital para Chile (Acreditta)</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] text-xs">
+                            <a href="https://www.acreditta.com/credential/91b9957d-0f3e-494a-9b3d-6faba1e737bb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-400 hover:text-zinc-100 font-medium transition-colors">
+                                <i data-lucide="award" class="w-3.5 h-3.5"></i> Ver Credencial Acreditta
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto" class="py-20 border-t border-white/[0.06] bg-ink-900/40">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <p class="text-xs font-mono uppercase tracking-widest text-brand-400 mb-3">Contacto Directo</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-zinc-50 tracking-tight mb-4">
+                    ¿Conversamos sobre un proyecto o colaboración?
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-8 leading-relaxed">
+                    Disponible para desarrollo de software y SaaS, consultoría en infraestructura y ciberseguridad, o docencia y capacitación TI.
                 </p>
-            </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Caso 1: OPTIMADTPR -->
-                <div class="bento-card rounded-2xl p-8 sm:p-10 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between pb-6 border-b border-dark-border mb-6">
-                            <span class="text-xs font-mono text-accent-cyan uppercase tracking-wider font-semibold">
-                                Plataforma SaaS • Sector Transporte
-                            </span>
-                            <a href="https://transportes.bastiascid.cl" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 group-hover:text-accent-cyan transition-colors">
-                                <span>Ver plataforma</span>
-                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                        <h3 class="font-heading text-2xl font-bold text-white mb-3">OPTIMADTPR — Optimización de Transporte Público Regional</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                            Plataforma especializada en modelación matemática, cálculo de flota, dimensionamiento de conductores (Art. 25 bis) e ingesta geodésica KMZ/KML para el transporte público regional.
-                        </p>
-                        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-dark-base/80 border border-dark-border mb-6 text-xs">
-                            <div>
-                                <span class="font-mono text-slate-400 block mb-1">Desafío:</span>
-                                <span class="text-slate-200">Modelación compleja de rutas, frecuencias y normativa laboral.</span>
-                            </div>
-                            <div>
-                                <span class="font-mono text-accent-cyan block mb-1">Solución:</span>
-                                <span class="text-slate-200">Microservicios en Python FastAPI, Next.js y PostgreSQL.</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 pt-4 border-t border-dark-border">
-                        <span>Python</span> • <span>FastAPI</span> • <span>PostgreSQL</span> • <span>Docker</span> • <span>Next.js</span>
-                    </div>
-                </div>
-
-                <!-- Caso 2: WebSec Intelligence -->
-                <div class="bento-card rounded-2xl p-8 sm:p-10 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between pb-6 border-b border-dark-border mb-6">
-                            <span class="text-xs font-mono text-accent-indigo uppercase tracking-wider font-semibold">
-                                Ciberseguridad & ASM
-                            </span>
-                            <a href="https://websec.bastiascid.cl" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 group-hover:text-accent-indigo transition-colors">
-                                <span>Ver plataforma</span>
-                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                        <h3 class="font-heading text-2xl font-bold text-white mb-3">WebSec Intelligence Enterprise</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                            Consola corporativa de Attack Surface Management (ASM) y monitoreo de vulnerabilidades perimetrales con visibilidad de subdominios, certificados TLS y Zero Trust.
-                        </p>
-                        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-dark-base/80 border border-dark-border mb-6 text-xs">
-                            <div>
-                                <span class="font-mono text-slate-400 block mb-1">Desafío:</span>
-                                <span class="text-slate-200">Superficies de ataque dinámicas y exposición perimetral.</span>
-                            </div>
-                            <div>
-                                <span class="font-mono text-accent-indigo block mb-1">Solución:</span>
-                                <span class="text-slate-200">Auditoría automatizada y túneles Cloudflare Zero Trust.</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 pt-4 border-t border-dark-border">
-                        <span>Zero Trust</span> • <span>Cloudflare Tunnels</span> • <span>Debian Host</span> • <span>SecOps</span>
-                    </div>
-                </div>
-
-                <!-- Caso 3: Gemini AI Voice Assistant -->
-                <div class="bento-card rounded-2xl p-8 sm:p-10 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between pb-6 border-b border-dark-border mb-6">
-                            <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider font-semibold">
-                                IA Generativa & IoT Domótica
-                            </span>
-                            <a href="https://home.bastiascid.cl" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 group-hover:text-emerald-400 transition-colors">
-                                <span>Home Assistant</span>
-                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                        <h3 class="font-heading text-2xl font-bold text-white mb-3">Asistente por Voz con Google Gemini & Nest Mini</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                            Integración de Google Gemini en Home Assistant para consultas habladas en español sobre telemetría de red, estado de servidores y seguridad del hogar en tiempo real.
-                        </p>
-                        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-dark-base/80 border border-dark-border mb-6 text-xs">
-                            <div>
-                                <span class="font-mono text-slate-400 block mb-1">Capacidad:</span>
-                                <span class="text-slate-200">Lenguaje natural y síntesis de voz conectada a sensores reales.</span>
-                            </div>
-                            <div>
-                                <span class="font-mono text-emerald-400 block mb-1">Integración:</span>
-                                <span class="text-slate-200">Google Generative AI + Webhooks + Assist Pipeline.</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 pt-4 border-t border-dark-border">
-                        <span>Gemini LLM</span> • <span>Nest Mini</span> • <span>Home Assistant</span> • <span>Python</span>
-                    </div>
-                </div>
-
-                <!-- Caso 4: Nostalgia Urbana -->
-                <div class="bento-card rounded-2xl p-8 sm:p-10 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between pb-6 border-b border-dark-border mb-6">
-                            <span class="text-xs font-mono text-amber-400 uppercase tracking-wider font-semibold">
-                                Plataforma Multimedia & Archivo Digital
-                            </span>
-                            <a href="https://nostalgia-urbana.bastiascid.cl" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-xs font-semibold text-slate-300 group-hover:text-amber-400 transition-colors">
-                                <span>Ver sitio</span>
-                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                        <h3 class="font-heading text-2xl font-bold text-white mb-3">Nostalgia Urbana — Preservación de Medios</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                            Plataforma cultural de archivo digital y streaming multimedia sobre almacenamiento NAS QNAP (+5 TB RAID) y distribución global con caché CDN.
-                        </p>
-                        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-dark-base/80 border border-dark-border mb-6 text-xs">
-                            <div>
-                                <span class="font-mono text-slate-400 block mb-1">Capacidad:</span>
-                                <span class="text-slate-200">+5 Terabytes de archivo audiovisual catalogado.</span>
-                            </div>
-                            <div>
-                                <span class="font-mono text-amber-400 block mb-1">Infraestructura:</span>
-                                <span class="text-slate-200">Jellyfin Media Server + QNAP RAID + Cloudflare CDN.</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-400 pt-4 border-t border-dark-border">
-                        <span>Jellyfin Core</span> • <span>QNAP Storage</span> • <span>Node.js</span> • <span>CDN Cache</span>
-                    </div>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="mailto:bastiascid@gmail.com" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-zinc-100 hover:bg-white text-ink-950 font-semibold text-sm transition-all">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>bastiascid@gmail.com</span>
+                    </a>
+                    <a href="tel:+56983638533" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-ink-900 hover:bg-ink-850 border border-white/10 text-zinc-200 font-medium text-sm transition-all">
+                        <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
+                        <span>+56 9 8363 8533</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/bastiascid/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-ink-900 hover:bg-ink-850 border border-white/10 text-zinc-200 font-medium text-sm transition-all">
+                        <i data-lucide="external-link" class="w-4 h-4 text-brand-400"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/bastiascid" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-ink-900 hover:bg-ink-850 border border-white/10 text-zinc-200 font-medium text-sm transition-all">
+                        <i data-lucide="external-link" class="w-4 h-4 text-brand-400"></i>
+                        <span>GitHub</span>
+                    </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Experiencia Laboral -->
-    <section id="experiencia" class="py-24 bg-dark-surface/40 border-t border-dark-border relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
-                <div>
-                    <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-2">Trayectoria Profesional</span>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Experiencia Laboral</h2>
-                </div>
-                <a href="CV_Cristian_Bastias.pdf" download="CV_Cristian_Bastias.pdf" class="inline-flex items-center gap-2 text-xs font-mono text-accent-cyan hover:text-white mt-4 md:mt-0 transition-colors">
-                    <i data-lucide="download" class="w-4 h-4"></i> Descargar currículum completo en PDF
-                </a>
-            </div>
+    </main>
 
-            <div class="space-y-6">
-                <!-- Exp 1 -->
-                <div class="bento-card p-7 sm:p-8 rounded-2xl">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                        <div>
-                            <h3 class="font-heading text-xl font-bold text-white">Profesor Especialidad Programación & Profesor Jefe</h3>
-                            <p class="text-sm font-semibold text-accent-cyan">Colegio Ena Bellemans Montti</p>
-                        </div>
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 w-fit">
-                            Marzo 2019 – Actualidad
-                        </span>
-                    </div>
-                    <ul class="text-slate-300 text-sm space-y-2 list-disc list-inside leading-relaxed">
-                        <li>Liderazgo en la implementación, diseño curricular y consolidación de la Especialidad Técnico-Profesional de Programación (EMTP).</li>
-                        <li>Docencia especializada en Programación, Bases de Datos, Desarrollo Web, Sistemas Operativos y Redes mediante Aprendizaje Basado en Proyectos (ABP) y evaluación formativa basada en datos.</li>
-                        <li>Jefatura de curso con acompañamiento integral, formativo y socioemocional de los estudiantes.</li>
-                    </ul>
-                </div>
-
-                <!-- Exp 2 -->
-                <div class="bento-card p-7 sm:p-8 rounded-2xl">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                        <div>
-                            <h3 class="font-heading text-xl font-bold text-white">Asesor de Tecnologías TI / Software & Systems Architect</h3>
-                            <p class="text-sm font-semibold text-accent-indigo">Consultoría Independiente</p>
-                        </div>
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 w-fit">
-                            Enero 2015 – Actualidad
-                        </span>
-                    </div>
-                    <ul class="text-slate-300 text-sm space-y-2 list-disc list-inside leading-relaxed">
-                        <li>Arquitectura y desarrollo de plataformas SaaS y sistemas a medida (incluyendo <em>OPTIMA DTPR</em> para modelación y optimización de transporte público regional).</li>
-                        <li>Asesorías informáticas integrales para empresas e instituciones: modernización tecnológica, servidores Linux/Docker, redes corporativas, seguridad Zero Trust y videovigilancia IP.</li>
-                    </ul>
-                </div>
-
-                <!-- Exp 3 -->
-                <div class="bento-card p-7 sm:p-8 rounded-2xl">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                        <div>
-                            <h3 class="font-heading text-xl font-bold text-white">Gerente de Operaciones y Tecnologías</h3>
-                            <p class="text-sm font-semibold text-accent-cyan">CordilleraBus S.A. <span class="text-slate-400 font-normal">• 80 personas a cargo</span></p>
-                        </div>
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-800 text-slate-300 border border-slate-700 w-fit">
-                            Enero 2020 – Junio 2021
-                        </span>
-                    </div>
-                    <ul class="text-slate-300 text-sm space-y-2 list-disc list-inside leading-relaxed">
-                        <li>Dirección de operaciones y tecnología liderando directamente un equipo de 80 personas.</li>
-                        <li>Evaluación e implementación de sistemas tecnológicos para el transporte, control de gestión mediante indicadores clave (KPIs) y supervisión de infraestructura TI.</li>
-                    </ul>
-                </div>
-
-                <!-- Exp 4 -->
-                <div class="bento-card p-7 sm:p-8 rounded-2xl">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                        <div>
-                            <h3 class="font-heading text-xl font-bold text-white">Encargado de Comercialización & Supervisor Técnico</h3>
-                            <p class="text-sm font-semibold text-amber-400">CVX-R S.A.</p>
-                        </div>
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-800 text-slate-300 border border-slate-700 w-fit">
-                            Diciembre 2009 – Enero 2020
-                        </span>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                        <div class="p-4 rounded-xl bg-dark-base/70 border border-dark-border">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <span class="font-bold text-white">Encargado de Comercialización</span>
-                                <span class="text-xs font-mono text-accent-cyan">Dic 2014 – Ene 2020</span>
-                            </div>
-                            <p class="text-slate-300 text-xs leading-relaxed">Responsable de la comercialización de la empresa.</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-dark-base/70 border border-dark-border">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <span class="font-bold text-white">Supervisor Técnico</span>
-                                <span class="text-xs font-mono text-slate-400">Dic 2009 – Dic 2014</span>
-                            </div>
-                            <p class="text-slate-300 text-xs leading-relaxed">Supervisión técnica de la operación.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Educación Formal -->
-    <section id="educacion" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="max-w-2xl mb-16">
-                <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-2">Formación Académica</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Educación Formal</h2>
-                <p class="text-slate-400 text-sm mt-3">Títulos profesionales, técnicos de nivel superior y postítulo en gestión tecnológica.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Edu 1 -->
-                <div class="bento-card p-7 rounded-2xl flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-accent-blue/15 border border-accent-blue/30 flex items-center justify-center text-accent-cyan flex-shrink-0">
-                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-emerald-400 font-semibold">Titulado el 16/11/2020 • 8 semestres</span>
-                        <h3 class="font-heading text-lg font-bold text-white mt-1">Ingeniero de Ejecución en Informática mención Desarrollo de Sistemas</h3>
-                        <p class="text-sm text-slate-300 font-medium mt-1">Instituto Profesional AIEP</p>
-                    </div>
-                </div>
-
-                <!-- Edu 2 -->
-                <div class="bento-card p-7 rounded-2xl flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-accent-indigo/15 border border-accent-indigo/30 flex items-center justify-center text-accent-indigo flex-shrink-0">
-                        <i data-lucide="briefcase" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-accent-cyan font-semibold">Postítulo / Diplomado • 380 horas</span>
-                        <h3 class="font-heading text-lg font-bold text-white mt-1">Diplomado en Gestión de Proyectos Informáticos</h3>
-                        <p class="text-sm text-slate-300 font-medium mt-1">Instituto Profesional IACC</p>
-                    </div>
-                </div>
-
-                <!-- Edu 3 -->
-                <div class="bento-card p-7 rounded-2xl flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 flex-shrink-0">
-                        <i data-lucide="network" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-slate-400 font-semibold">Titulado el 09/12/2009</span>
-                        <h3 class="font-heading text-lg font-bold text-white mt-1">Técnico de Nivel Superior en Conectividad y Redes</h3>
-                        <p class="text-sm text-slate-300 font-medium mt-1">Instituto Profesional de Chile (IPCHILE)</p>
-                    </div>
-                </div>
-
-                <!-- Edu 4 -->
-                <div class="bento-card p-7 rounded-2xl flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 flex-shrink-0">
-                        <i data-lucide="users" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-slate-400 font-semibold">Titulado el 22/02/2010</span>
-                        <h3 class="font-heading text-lg font-bold text-white mt-1">Técnico en Comunicación y Relaciones Públicas</h3>
-                        <p class="text-sm text-slate-300 font-medium mt-1">Instituto Profesional AIEP</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certificaciones y Cursos Verificados (15 credenciales) -->
-    <section id="certificaciones" class="py-24 bg-dark-surface/40 border-t border-dark-border relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-                <div>
-                    <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-2">Formación Continua Verificada</span>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Certificaciones, Especialidades y Cursos</h2>
-                    <p class="text-slate-400 text-sm mt-2">15 credenciales verificables en IA, Ciencia de Datos, Arquitectura Cloud, Ciberseguridad, Gestión Minera y Docencia EMTP.</p>
-                </div>
-
-                <!-- Filtros por categoría -->
-                <div class="flex flex-wrap gap-2" id="cert-filters">
-                    <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-semibold border border-dark-border bg-dark-surface text-slate-300 transition-all">Todas (15)</button>
-                    <button data-filter="ia-datos" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-dark-border bg-dark-surface text-slate-300 hover:text-white transition-all">IA & Ciencia de Datos</button>
-                    <button data-filter="cloud-sec" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-dark-border bg-dark-surface text-slate-300 hover:text-white transition-all">Cloud, Redes & Ciberseguridad</button>
-                    <button data-filter="gestion-mineria" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-dark-border bg-dark-surface text-slate-300 hover:text-white transition-all">Gestión & Minería</button>
-                    <button data-filter="docencia" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-dark-border bg-dark-surface text-slate-300 hover:text-white transition-all">Docencia EMTP</button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cert-grid">
-
-                <!-- 1. UDD Bootcamp -->
-                <div data-category="docencia" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-accent-cyan font-bold uppercase">Noviembre 2026 • 8 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono">Folio 534243</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Bootcamp Evaluación Formativa & Uso de Datos EMTP</h3>
-                        <p class="text-xs text-slate-400">Universidad del Desarrollo (UDD Lifelong Learning)</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="certificates/Certificado_Bootcamp_UDD_Evaluacion_Formativa_EMTP_Cristian_Bastias.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white font-semibold transition-colors">
-                            <i data-lucide="file-check" class="w-3.5 h-3.5"></i> Ver Certificado PDF
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 2. Introduction to AI -->
-                <div data-category="ia-datos" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-accent-cyan font-bold uppercase">28 jun 2026 • ~1 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-accent-blue/10 text-accent-cyan font-mono">Nota: 80%</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Introduction to AI</h3>
-                        <p class="text-xs text-slate-400">Google (Coursera) • ID: W1843QY5GS9C</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.coursera.org/account/accomplishments/verify/W1843QY5GS9C" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white font-semibold transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 3. Planificación Estratégica del Negocio Minero -->
-                <div data-category="gestion-mineria" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-amber-400 font-bold uppercase">05 abr 2026 • 30 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-mono">Nota: 83.33%</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Planificación Estratégica del Negocio Minero</h3>
-                        <p class="text-xs text-slate-400">OTEC Mine-Class SpA</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border text-[11px] font-mono text-slate-400 break-all">
-                        ID: d85c742b-67e3-4ae1-a261-13194bbf6f74
-                    </div>
-                </div>
-
-                <!-- 4. Emprende en Minería -->
-                <div data-category="gestion-mineria" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-amber-400 font-bold uppercase">02 abr 2026 • 60 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-mono">OTEC Mine-Class</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Emprende en Minería</h3>
-                        <p class="text-xs text-slate-400">OTEC Mine-Class SpA</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="certificates/Cerrtificado%20emprende%20en%20la%20mineria.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-amber-400 hover:text-white font-semibold transition-colors">
-                            <i data-lucide="file-check" class="w-3.5 h-3.5"></i> Ver Certificado PDF
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 5. Gestión de Proyectos Mineros (Corregido su PDF) -->
-                <div data-category="gestion-mineria" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-amber-400 font-bold uppercase">02 abr 2026 • 60 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-mono">Nota: 80.00%</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Gestión de Proyectos Mineros</h3>
-                        <p class="text-xs text-slate-400">OTEC Mine-Class SpA • ID: aba2fd22-69e1-4779-8972-09340682ac7b</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="certificates/aba2fd22-69e1-4779-8972-09340682ac7b%20(1).pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-amber-400 hover:text-white font-semibold transition-colors">
-                            <i data-lucide="file-check" class="w-3.5 h-3.5"></i> Ver Certificado PDF
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 6. Business Analysis & Process Management -->
-                <div data-category="gestion-mineria" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-accent-indigo font-bold uppercase">02 abr 2026 • ~2 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-mono">Nota: 91.66%</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Business Analysis & Process Management</h3>
-                        <p class="text-xs text-slate-400">Coursera • ID: KXQT14IF1VEY</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.coursera.org/account/accomplishments/verify/KXQT14IF1VEY" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white font-semibold transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar Coursera
-                        </a>
-                        <a href="certificates/Coursera%20KXQT14IF1VEY.pdf" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white font-mono text-[11px]">PDF ↗</a>
-                    </div>
-                </div>
-
-                <!-- 7. CIENCIA DE DATOS - ESPECIALIDAD -->
-                <div data-category="ia-datos" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between border-accent-cyan/25">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-emerald-400 font-bold uppercase">16 oct 2025 • 168 horas</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono">Especialidad</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">CIENCIA DE DATOS - ESPECIALIDAD</h3>
-                        <p class="text-xs text-slate-400">Talento Digital para Chile (Acreditta)</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.acreditta.com/credential/a9bbe4eb-abe2-4f36-b09e-7a34559be61a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-white font-semibold transition-colors">
-                            <i data-lucide="award" class="w-3.5 h-3.5"></i> Ver Credencial Acreditta
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 8. Fundamentos de Ciberseguridad Industrial (USACH) -->
-                <div data-category="cloud-sec" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-accent-indigo font-bold uppercase">04 jul 2025 • 15 h cronológicas</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono">Nota: 7.0 / 7.0</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Fundamentos de Ciberseguridad Industrial (Essentials)</h3>
-                        <p class="text-xs text-slate-400">Capacitación USACH (Universidad de Santiago de Chile)</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.credly.com/badges/7ac3a14e-c370-48b0-aa3d-1d54beace6b7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white font-semibold transition-colors">
-                            <i data-lucide="shield" class="w-3.5 h-3.5"></i> Ver Insignia Credly
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 9. Introducción a CompTIA Security+ (SY0-701) -->
-                <div data-category="cloud-sec" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-accent-cyan font-bold uppercase">20 feb 2025 • 36 min</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">SY0-701</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Introducción a CompTIA Security+ (SY0-701)</h3>
-                        <p class="text-xs text-slate-400">LinkedIn Learning</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.linkedin.com/learning/certificates/ccb986031f769bcd7d0fc2151baa52a21f5fd2d03c015b7941778303290fd4ba/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white font-semibold transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar Certificado
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 10. Google AI Essentials -->
-                <div data-category="ia-datos" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-accent-cyan font-bold uppercase">17 feb 2025 • ~6 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-accent-blue/10 text-accent-cyan font-mono">Nota: 90%</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Google AI Essentials (Fundamentos de IA de Google)</h3>
-                        <p class="text-xs text-slate-400">Google (Coursera) • ID: K9KPNLQVXAHO</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.coursera.org/account/accomplishments/verify/K9KPNLQVXAHO" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white font-semibold transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 11. Herramientas del oficio: Linux y SQL -->
-                <div data-category="cloud-sec" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-accent-cyan font-bold uppercase">08 sep 2024 • ~25 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-accent-blue/10 text-accent-cyan font-mono">Nota: 90.36%</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Herramientas del oficio: Linux y SQL</h3>
-                        <p class="text-xs text-slate-400">Google (Coursera) • ID: NGZ4LSTZIHDD</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.coursera.org/account/accomplishments/verify/NGZ4LSTZIHDD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white font-semibold transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 12. Conexión y protección: Redes y seguridad de redes -->
-                <div data-category="cloud-sec" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-accent-cyan font-bold uppercase">27 ago 2024 • ~14 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-accent-blue/10 text-accent-cyan font-mono">Nota: 92.28%</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Conexión y protección: Redes y seguridad de redes</h3>
-                        <p class="text-xs text-slate-400">Google (Coursera) • ID: XLONJFB7OJ6J</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.coursera.org/account/accomplishments/verify/XLONJFB7OJ6J" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white font-semibold transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 13. Ve a lo seguro: Gestiona los riesgos de seguridad -->
-                <div data-category="cloud-sec" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-accent-cyan font-bold uppercase">29 jul 2024 • ~12 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono">Nota: 96.43%</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Ve a lo seguro: Gestiona los riesgos de seguridad</h3>
-                        <p class="text-xs text-slate-400">Google (Coursera) • ID: GJMA22NGNFUN</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.coursera.org/account/accomplishments/verify/GJMA22NGNFUN" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white font-semibold transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 14. Fundamentos de la ciberseguridad -->
-                <div data-category="cloud-sec" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-accent-cyan font-bold uppercase">20 jun 2024 • ~13 h</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-accent-blue/10 text-accent-cyan font-mono">Nota: 88.91%</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">Fundamentos de la ciberseguridad</h3>
-                        <p class="text-xs text-slate-400">Google (Coursera) • ID: VZRJY9E83G54</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.coursera.org/account/accomplishments/verify/VZRJY9E83G54" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent-cyan hover:text-white font-semibold transition-colors">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Verificar en Coursera
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 15. ARQUITECTURA CLOUD - ESPECIALIDAD -->
-                <div data-category="cloud-sec" class="cert-item bento-card p-6 rounded-2xl flex flex-col justify-between border-accent-indigo/30">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-mono text-emerald-400 font-bold uppercase">13 may 2024 • 184 horas</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono">Especialidad</span>
-                        </div>
-                        <h3 class="font-heading text-base font-bold text-white mb-1">ARQUITECTURA CLOUD - ESPECIALIDAD</h3>
-                        <p class="text-xs text-slate-400">Talento Digital para Chile (Acreditta)</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-dark-border flex items-center justify-between text-xs">
-                        <a href="https://www.acreditta.com/credential/91b9957d-0f3e-494a-9b3d-6faba1e737bb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-white font-semibold transition-colors">
-                            <i data-lucide="award" class="w-3.5 h-3.5"></i> Ver Credencial Acreditta
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Mapa de Arquitectura Técnico -->
-    <section id="arquitectura" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="max-w-3xl mb-16">
-                <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-2">Ingeniería de Sistemas</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Mapa de Arquitectura e Infraestructura</h2>
-                <p class="text-slate-400 text-sm mt-3">
-                    Topología de red real que sostiene el ecosistema de servicios propios en producción con seguridad perimetral y redundancia.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div class="p-6 rounded-2xl bg-dark-surface border border-dark-border relative">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[11px] font-mono text-orange-400 font-bold px-2 py-0.5 rounded bg-orange-500/10 border border-orange-500/20">CAPA 01</span>
-                        <i data-lucide="cloud" class="w-5 h-5 text-orange-400"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-lg text-white mb-2">Cloudflare Edge</h3>
-                    <ul class="text-xs text-slate-400 space-y-2 font-mono">
-                        <li>• Encriptación TLS 1.3</li>
-                        <li>• Túneles Cloudflared</li>
-                        <li>• Cero puertos expuestos</li>
-                        <li>• Mitigación Anti-DDoS</li>
-                    </ul>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-dark-surface border border-dark-border relative">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[11px] font-mono text-accent-cyan font-bold px-2 py-0.5 rounded bg-accent-blue/10 border border-accent-blue/20">CAPA 02</span>
-                        <i data-lucide="shield" class="w-5 h-5 text-accent-cyan"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-lg text-white mb-2">Perímetro OpenWrt</h3>
-                    <ul class="text-xs text-slate-400 space-y-2 font-mono">
-                        <li>• Subred LAN 192.168.1.x</li>
-                        <li>• Subred Wi-Fi 192.168.2.x</li>
-                        <li>• Red CCTV Aislada</li>
-                        <li>• AdGuard DNS Sinkhole</li>
-                    </ul>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-dark-surface border border-accent-blue/50 relative shadow-lg shadow-accent-blue/10">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[11px] font-mono text-accent-blue font-bold px-2 py-0.5 rounded bg-accent-blue/10 border border-accent-blue/20">CAPA 03</span>
-                        <i data-lucide="cpu" class="w-5 h-5 text-accent-blue"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-lg text-white mb-2">Debian Host Core</h3>
-                    <ul class="text-xs text-slate-400 space-y-2 font-mono">
-                        <li>• 16 GB RAM Dual-Channel</li>
-                        <li>• 36 Docker Containers</li>
-                        <li>• Home Assistant + Gemini</li>
-                        <li>• Reverse Proxy & SaaS</li>
-                    </ul>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-dark-surface border border-dark-border relative">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[11px] font-mono text-emerald-400 font-bold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">CAPA 04</span>
-                        <i data-lucide="database" class="w-5 h-5 text-emerald-400"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-lg text-white mb-2">Almacenamiento & VPN</h3>
-                    <ul class="text-xs text-slate-400 space-y-2 font-mono">
-                        <li>• QNAP NAS (+5 TB RAID)</li>
-                        <li>• Red Mesh Tailscale VPN</li>
-                        <li>• Backups Automatizados</li>
-                        <li>• Monitoreo Uptime Kuma</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contacto / CTA Principal -->
-    <section id="contacto" class="py-24 bg-dark-surface/50 border-t border-dark-border relative">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <span class="text-accent-cyan font-bold text-xs uppercase tracking-widest block mb-3">Contacto Verificado</span>
-            <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-white mb-4">
-                ¿Conversamos sobre tu próximo proyecto tecnológico?
-            </h2>
-            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-4 leading-relaxed">
-                Disponible para consultoría TI, desarrollo de plataformas SaaS, arquitectura de sistemas y docencia o capacitación especializada.
-            </p>
-            <p class="text-xs font-mono text-slate-400 mb-10">
-                📍 Machalí / Rancagua, Región de O'Higgins, Chile • Idiomas: Español (Nativo), Inglés (Básico)
-            </p>
-
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <a href="mailto:bastiascid@gmail.com" class="px-7 py-4 rounded-xl bg-gradient-to-r from-accent-blue to-accent-indigo text-white font-bold text-sm shadow-xl shadow-accent-blue/30 hover:scale-105 transition-all flex items-center gap-2">
-                    <i data-lucide="mail" class="w-4 h-4"></i>
-                    <span>bastiascid@gmail.com</span>
-                </a>
-                <a href="tel:+56983638533" class="px-7 py-4 rounded-xl bg-dark-elevated hover:bg-dark-border border border-slate-700 text-white font-semibold text-sm transition-all flex items-center gap-2">
-                    <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
-                    <span>+56 9 8363 8533</span>
-                </a>
-                <a href="https://www.linkedin.com/in/bastiascid/" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-xl bg-dark-elevated hover:bg-dark-border border border-slate-700 text-white font-semibold text-sm transition-all flex items-center gap-2">
-                    <i data-lucide="link" class="w-4 h-4 text-accent-cyan"></i>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="https://github.com/bastiascid" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-xl bg-dark-elevated hover:bg-dark-border border border-slate-700 text-white font-semibold text-sm transition-all flex items-center gap-2">
-                    <i data-lucide="link" class="w-4 h-4"></i>
-                    <span>GitHub</span>
-                </a>
-                <a href="CV_Cristian_Bastias.pdf" download="CV_Cristian_Bastias.pdf" class="px-7 py-4 rounded-xl bg-white text-dark-base font-bold text-sm hover:bg-slate-200 transition-all flex items-center gap-2">
-                    <i data-lucide="download" class="w-4 h-4"></i>
-                    <span>Descargar CV (PDF)</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer Corporativo -->
-    <footer class="py-10 border-t border-dark-border bg-dark-base text-slate-500 text-xs font-mono">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/[0.06] bg-ink-950 text-xs text-zinc-500">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-2.5">
-                <div class="w-6 h-6 rounded-lg bg-gradient-to-tr from-accent-blue to-accent-indigo flex items-center justify-center font-bold text-white text-[10px]">
-                    CB
-                </div>
-                <span>© 2026 Cristian Alberto Bastías Cid • Machalí / Rancagua, Chile</span>
+                <span class="font-display font-bold text-zinc-300">Cristian Alberto Bastías Cid</span>
+                <span>·</span>
+                <span>Machalí / Rancagua, Chile</span>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-5">
-                <a href="https://www.bastiascid.cl" class="hover:text-slate-300 transition-colors">www.bastiascid.cl</a>
-                <a href="#experiencia" class="hover:text-slate-300 transition-colors">Experiencia</a>
-                <a href="#educacion" class="hover:text-slate-300 transition-colors">Educación</a>
-                <a href="#certificaciones" class="hover:text-slate-300 transition-colors">Certificaciones</a>
-                <a href="cv.html" class="hover:text-accent-cyan transition-colors">CV Web</a>
+            <div class="flex items-center gap-5 font-mono">
+                <a href="https://www.bastiascid.cl" class="hover:text-zinc-300 transition-colors">www.bastiascid.cl</a>
+                <a href="cv.html" class="hover:text-zinc-300 transition-colors">CV Web</a>
+                <a href="CV_Cristian_Bastias.pdf" download="CV_Cristian_Bastias.pdf" class="hover:text-brand-400 transition-colors">CV PDF</a>
             </div>
         </div>
     </footer>
@@ -1094,28 +903,21 @@
     <script>
         lucide.createIcons();
 
-        // Mobile Menu Toggle
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         menuBtn.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
 
-        // Certifications Category Filter
-        const filterBtns = document.querySelectorAll('.filter-btn');
+        const filterBtns = document.querySelectorAll('.pill-filter');
         const certItems = document.querySelectorAll('.cert-item');
-
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 const filter = btn.getAttribute('data-filter');
                 certItems.forEach(item => {
-                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
-                        item.style.display = 'flex';
-                    } else {
-                        item.style.display = 'none';
-                    }
+                    item.style.display = (filter === 'all' || item.getAttribute('data-category') === filter) ? 'flex' : 'none';
                 });
             });
         });
